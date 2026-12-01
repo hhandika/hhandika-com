@@ -194,46 +194,6 @@ const firstParagraphClasses = cntl`
   first-letter:float-left
 `;
 
-const tools = [
-  {
-    name: "NAHPU",
-    role: "Digital field catalog",
-    stack: "Flutter · Rust",
-    url: "https://nahpu.app",
-  },
-  {
-    name: "SEGUL",
-    role: "Phylogenomic data toolkit",
-    stack: "Rust · Flutter",
-    url: "https://segul.app",
-  },
-  {
-    name: "ULLAR",
-    role: "Phylogenomic pipeline",
-    stack: "Rust",
-    url: "https://github.com/hhandika/ullar",
-  },
-  {
-    name: "BioCosmos",
-    role: "AI collection explorer",
-    stack: "Python · Next.js",
-    url: "https://lepiverse.com",
-  },
-  {
-    name: "MDD",
-    role: "Mammal Diversity Database",
-    stack: "Flutter · Rust · Astro",
-    url: "https://www.mammaldiversity.org",
-  },
-];
-
-const stats = [
-  { value: null, label: "lines added / removed" },
-  { value: "5", label: "open-source tools" },
-  { value: "5", label: "platforms from one codebase" },
-  { value: "Ernst Mayr", label: "Award, SSB (SEGUL)" },
-];
-
 // Condensed from the nahpu-docs architecture "Design principles".
 const principles = [
   {
@@ -310,60 +270,6 @@ const questions = [
 
 <div>
   <PageSubtitle subtitle="Open, Cross-platform Software" />
-  <dl class="mx-auto grid max-w-4xl grid-cols-2 gap-3 text-center sm:grid-cols-4">
-    {stats.map((s) => (
-      <div class="rounded-2xl border border-forest-900/10 px-3 py-4 dark:border-forest-100/10">
-        <dt class="sr-only">{s.label}</dt>
-        <dd class="font-serif text-2xl font-semibold text-moss-700 dark:text-moss-300">
-          {s.value ?? (
-            <>
-              +
-              <LiveStat
-                path="code_changes.totals.additions"
-                format="compact"
-              />{" "}
-              <span class="text-base font-normal text-forest-600 dark:text-forest-300">
-                −
-                <LiveStat
-                  path="code_changes.totals.deletions"
-                  format="compact"
-                />
-              </span>
-            </>
-          )}
-        </dd>
-        <dd class="mt-1 text-xs text-forest-700 dark:text-forest-300">
-          {s.label}
-        </dd>
-      </div>
-    ))}
-  </dl>
-  <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-    {tools.map((t) => (
-      <li>
-        <a
-          href={t.url}
-          target="_blank"
-          rel="noopener"
-          class="group flex h-full items-center justify-between gap-3 rounded-xl border border-forest-900/15 px-4 py-3 transition hover:-translate-y-0.5 hover:border-moss-400 hover:bg-moss-50 dark:border-forest-100/15 dark:hover:bg-white/5"
-        >
-          <span>
-            <span class="block font-mono font-semibold text-forest-800 dark:text-moss-200">
-              {t.name}
-            </span>
-            <span class="block text-xs text-forest-700 dark:text-forest-300">
-              {t.role}
-            </span>
-          </span>
-          {t.stack && (
-            <span class="whitespace-nowrap rounded-full bg-forest-100 px-2 py-0.5 font-mono text-[0.7rem] text-forest-800 dark:bg-forest-900 dark:text-forest-200">
-              {t.stack}
-            </span>
-          )}
-        </a>
-      </li>
-    ))}
-  </ul>
 
   <QuestionIndex questions={questions} />
 

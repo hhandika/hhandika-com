@@ -23,6 +23,8 @@ interface CardProps {
   title: string;
   subtitle: string;
   platform: string[];
+  /** Languages and frameworks the software is built with. */
+  stack?: string[];
   repo: string;
   docs: string;
   install: string;
@@ -37,6 +39,7 @@ const {
   title,
   subtitle,
   platform,
+  stack = [],
   repo,
   docs,
   install,
@@ -77,6 +80,18 @@ const shotClasses = cntl`
   object-contain
   shadow-sm
   sm:h-72
+`;
+
+const stackClasses = cntl`
+  rounded-full
+  bg-forest-100
+  px-2.5
+  py-1
+  font-mono
+  text-xs
+  text-forest-800
+  dark:bg-forest-900
+  dark:text-forest-200
 `;
 
 const platformClasses = cntl`
@@ -123,6 +138,13 @@ const platformClasses = cntl`
       <div class="mt-3 flex flex-wrap gap-2">
         {platform.map((p) => <span class={platformClasses}>{p}</span>)}
       </div>
+      {
+        stack.length > 0 && (
+          <ul class="mt-2 flex flex-wrap gap-2" aria-label={`${title} is built with`}>
+            {stack.map((s) => <li class={stackClasses}>{s}</li>)}
+          </ul>
+        )
+      }
       <slot />
       <p class="mt-4 flex">
         <CardLink text="Code" url={repo} />
