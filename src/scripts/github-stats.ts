@@ -228,20 +228,47 @@ export function selectedReposHtml(stats: GithubStats | null): string {
     .join("");
 }
 
-/** Per-project metric chips: commits and line changes across its repos. */
-export function repoMetricsHtml(
+/**
+ * Per-project panel: commits and line changes summed across its repos, then
+ * one row per repo (most commits first) with its commits and language mix.
+ */
+export function projectStatsHtml(
   stats: GithubStats | null,
   repos: string[],
 ): string {
-  const c = repoChanges(stats, repos);
-  if (!c) return "";
-  const chip = (value: string, label: string) =>
+  const total = repoChanges(stats, repos);
+  if (!total) return "";
+  const chip = (label: string, value: string) =>
     `<div><dt class="text-xs uppercase tracking-wide opacity-70">${label}</dt><dd class="text-xl font-semibold tabular-nums">${value}</dd></div>`;
-  return [
-    chip(numberFormat.format(c.commits), "Commits"),
-    chip(`+${compactFormat.format(c.additions)}`, "Lines added"),
-    chip(`−${compactFormat.format(c.deletions)}`, "Lines removed"),
-  ].join("");
+  const totals = `<dl class="flex flex-wrap gap-x-5 gap-y-2 border-b border-moss-900/10 pb-3 dark:border-moss-50/10">${chip(
+    "Commits",
+    numberFormat.format(total.commits),
+  )}${chip(
+    "Lines changed",
+    `<span class="text-forest-700 dark:text-forest-300">+${compactFormat.format(total.additions)}</span> −${compactFormat.format(total.deletions)}`,
+  )}</dl>`;
+  const rows = repos
+    .map((repo) => ({ repo, commits: repoChanges(stats, [repo])?.commits }))
+    .sort((a, b) => (b.commits ?? -1) - (a.commits ?? -1))
+    .map(({ repo, commits }) => {
+      const langs = repoLanguages(stats, repo);
+      const name = repo.split("/").pop()!;
+      const count =
+        commits == null
+          ? "—"
+          : `${numberFormat.format(commits)} commit${commits === 1 ? "" : "s"}`;
+      const languages = langs.length
+        ? `<div class="mt-1.5">${languageBarHtml(langs, false)}</div><p class="mt-1 text-xs opacity-70">${langs.map((l) => escape(l.name)).join(" · ")}</p>`
+        : "";
+      return `<li>
+  <div class="flex flex-wrap items-baseline justify-between gap-x-2">
+    <a class="font-mono text-sm font-medium hover:underline" href="https://github.com/${escape(repo)}" target="_blank" rel="noopener" aria-label="${escape(repo)} on GitHub">${escape(name)}</a>
+    <span class="text-xs tabular-nums opacity-70">${count}</span>
+  </div>${languages}
+</li>`;
+    })
+    .join("");
+  return `${totals}<ul class="mt-3 space-y-3">${rows}</ul>`;
 }
 
 /**
@@ -250,7 +277,7 @@ export function repoMetricsHtml(
  *   [data-gh-languages][data-gh-legend]    → overall language bar
  *   [data-gh-language-names]               → top language names, comma-separated
  *   [data-gh-repo-langs="owner/repo"]      → per-repo language bar
- *   [data-gh-repo-metrics="a,b"]           → per-project metric chips
+ *   [data-gh-project-stats="a,b"]          → per-project totals and repo rows
  *   [data-gh-selected-repos]               → selected repositories
  *   [data-gh-activity]                     → heatmap and activity tracker
  */
@@ -273,8 +300,8 @@ export async function hydrateStats(root: ParentNode = document) {
   root.querySelectorAll<HTMLElement>("[data-gh-repo-langs]").forEach((el) => {
     el.innerHTML = languageBarHtml(repoLanguages(stats, el.dataset.ghRepoLangs!));
   });
-  root.querySelectorAll<HTMLElement>("[data-gh-repo-metrics]").forEach((el) => {
-    const html = repoMetricsHtml(stats, el.dataset.ghRepoMetrics!.split(","));
+  root.querySelectorAll<HTMLElement>("[data-gh-project-stats]").forEach((el) => {
+    const html = projectStatsHtml(stats, el.dataset.ghProjectStats!.split(","));
     if (html) el.innerHTML = html;
   });
   root.querySelectorAll<HTMLElement>("[data-gh-selected-repos]").forEach((el) => {

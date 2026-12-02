@@ -61,9 +61,16 @@ const cardDescriptonClasses = cntl`
       </PageDescription>
     </PageTitle>
     <CodeStats />
-    <PageSubtitle subtitle="Get the apps" />
-    <AppStoreLinks />
-    <PageSubtitle subtitle="Software Projects" />
+    <PageSubtitle subtitle="Selected Software Projects" />
+    <section class="mb-8" aria-labelledby="get-the-apps">
+      <h3
+        id="get-the-apps"
+        class="mb-3 font-serif text-xl text-moss-800 dark:text-moss-200"
+      >
+        Get the apps
+      </h3>
+      <AppStoreLinks />
+    </section>
 
     <SoftwareLayout>
       <SoftwareCard
@@ -76,12 +83,11 @@ const cardDescriptonClasses = cntl`
           "Python package",
           "Rust crate",
         ]}
-        stack={["Rust", "Flutter"]}
+        stack={["Rust", "Dart", "Flutter", "Python"]}
         repo="https://github.com/hhandika/segul"
         docs="https://www.segul.app/"
         install="https://www.segul.app/docs/installation/intro"
-        metricRepos={["hhandika/segul", "hhandika/segui"]}
-        languageRepo="hhandika/segui"
+        metricRepos={["hhandika/segul", "hhandika/segui", "hhandika/pysegul"]}
         screenshots={[
           { src: seguiDesktop, alt: "SEGUI on desktop set up to summarize genomic reads, with the tool list and file panel" },
           { src: seguiDesktopAlignReport, alt: "SEGUI alignment summary report on desktop showing a histogram of locus length across 4,040 loci" },
@@ -121,12 +127,11 @@ const cardDescriptonClasses = cntl`
           title="NAHPU"
           subtitle="A cross-platform field catalog for natural history collections"
           platform={["Mobile app", "Desktop app"]}
-          stack={["Flutter", "Rust"]}
+          stack={["Dart", "Flutter", "Rust"]}
           repo="https://github.com/hhandika/nahpu"
           docs="https://www.nahpu.app/"
           install="https://nahpu.app/get-started/"
           metricRepos={["nahpu/nahpu", "nahpu/nahpu_api"]}
-          languageRepo="nahpu/nahpu"
           screenshots={[
             { src: nahpuHome, alt: "NAHPU home screen on a phone" },
             { src: nahpuTemplate, alt: "NAHPU catalog template design on macOS" },
@@ -165,7 +170,6 @@ const cardDescriptonClasses = cntl`
           docs="https://github.com/hhandika/ullar"
           install="https://github.com/hhandika/ullar"
           metricRepos={["hhandika/ullar"]}
-          languageRepo="hhandika/ullar"
           screenshots={[
             {
               src: "/images/ullar-mafft.gif",
@@ -194,7 +198,7 @@ const cardDescriptonClasses = cntl`
             title="MDD app"
             subtitle="Mobile, desktop, and web apps for the ASM's Mammal Diversity Database"
             platform={["Mobile app", "Desktop app", "Responsive website"]}
-            stack={["Flutter", "Rust", "Astro"]}
+            stack={["Dart", "Flutter", "Rust", "TypeScript", "Astro"]}
             repo="https://github.com/mammaldiversity/mdd_app"
             docs="https://github.com/mammaldiversity/mdd_app"
             install="https://github.com/mammaldiversity/mdd_app/releases/latest"
@@ -203,7 +207,6 @@ const cardDescriptonClasses = cntl`
               "mammaldiversity/mammaldiversity-org",
               "mammaldiversity/mdd_api",
             ]}
-            languageRepo="mammaldiversity/mdd_app"
             screenshots={[
               { src: mddAppTree, alt: "MDD app taxonomy tree" },
               { src: mddHome, alt: "MDD website home page" },
@@ -236,12 +239,11 @@ const cardDescriptonClasses = cntl`
             title="BioCosmos"
             subtitle="AI-powered search and trait exploration for natural history collections"
             platform={["Web app", "API server"]}
-            stack={["Python", "Next.js"]}
+            stack={["Python", "TypeScript", "Next.js"]}
             repo="https://github.com/BioVisionLab/BioCosmos"
             docs="/projects#biocosmos-architecture"
             install="https://lepiverse.com"
             metricRepos={["BioVisionLab/BioCosmos"]}
-            languageRepo="BioVisionLab/BioCosmos"
             screenshots={[
               { src: lepiverseHome, alt: "LepiVerse home page, built on BioCosmos" },
               { src: lepiverseSearch, alt: "LepiVerse results for the plain-language question owl-like butterfly from brazil, led by Caligo owl butterflies matched by color and location" },
