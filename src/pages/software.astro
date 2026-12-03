@@ -20,11 +20,15 @@ import segulCliAlignment from "../assets/img/segul/segul-cli-alignment.webp";
 import seguiPhoneGenomics from "../assets/img/segul/segui-phone-genomics.webp";
 import seguiPhoneViewer from "../assets/img/segul/segui-phone-alignment-viewer.webp";
 import seguiPhoneHome from "../assets/img/segul/segui-phone-home.webp";
-import nahpuHome from "../assets/img/nahpu/phone-home-screen.jpg";
+import nahpuHome from "../assets/img/nahpu/phone-home-screen.webp";
 import nahpuCoordinates from "../assets/img/nahpu/phone-coordinates.jpg";
 import nahpuSpecimenPart from "../assets/img/nahpu/phone-specimen-part.jpg";
 import nahpuTemplate from "../assets/img/nahpu/mac-template-design.jpg";
 import nahpuMedia from "../assets/img/nahpu/media-gallery.jpg";
+import nahpuGraph from "../assets/img/nahpu/phone-graph.webp";
+import nahpuStats from "../assets/img/nahpu/ipad-stat-window.webp";
+import nahpuDocExport from "../assets/img/nahpu/mac-document-export.webp";
+import nahpuSpecimen from "../assets/img/nahpu/ipad-specimen-record.webp";
 import mddHome from "../assets/img/mdd/mdd-home.jpg";
 import mddTaxon from "../assets/img/mdd/mdd-taxon.jpg";
 import mddAppTree from "../assets/img/mdd/app-taxonomy-tree.webp";
@@ -134,10 +138,14 @@ const cardDescriptonClasses = cntl`
           metricRepos={["nahpu/nahpu", "nahpu/nahpu_api"]}
           screenshots={[
             { src: nahpuHome, alt: "NAHPU home screen on a phone" },
+            { src: nahpuSpecimen, alt: "NAHPU specimen record on iPad in dark mode with identification, measurements, and specimen parts" },
             { src: nahpuTemplate, alt: "NAHPU catalog template design on macOS" },
+            { src: nahpuDocExport, alt: "NAHPU document export on macOS with a print preview of specimen labels and QR codes" },
             { src: nahpuCoordinates, alt: "Recording collecting-site coordinates in NAHPU" },
             { src: nahpuMedia, alt: "NAHPU media gallery for specimen photographs" },
+            { src: nahpuStats, alt: "NAHPU record statistics on iPad in dark mode with charts of specimens by site, date, collecting method, and sex" },
             { src: nahpuSpecimenPart, alt: "Specimen part records in NAHPU" },
+            { src: nahpuGraph, alt: "NAHPU record graph on a phone linking 585 species records in the Patah 2023 project to their collecting sites" },
           ]}
         >
           <p class={cardDescriptonClasses}>
