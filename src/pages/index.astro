@@ -4,7 +4,6 @@ import profilePhoto from "../assets/img/profile.webp";
 import lenomys from "../assets/img/lenomys-meyeri.jpg";
 import lepiverseHome from "../assets/img/biocosmos/lepiverse-home.jpg";
 import latimojongValley from "../assets/img/latimojong-valley.webp";
-import nahpuDesktop from "../assets/img/nahpu/media-gallery.jpg";
 import expeditionTeam from "../assets/img/leadership/expedition-team.jpg";
 import fieldCampSelfie from "../assets/img/leadership/field-camp-selfie.jpg";
 import forestTeam from "../assets/img/leadership/forest-team.jpg";
@@ -17,6 +16,7 @@ import PillarIcon from "../components/svg/PillarIcon.astro";
 import FieldGraphic from "../components/svg/FieldGraphic.astro";
 import GithubProfileCard from "../components/github/GithubProfileCard.astro";
 import LiveStat from "../components/github/LiveStat.astro";
+import AppLineup from "../components/AppLineup.astro";
 import { expeditions, upcomingExpeditions } from "../scripts/fieldwork";
 
 const keywordClasses = cntl`
@@ -143,14 +143,12 @@ const highlights = [
     span: "lg:col-span-2",
   },
   {
-    eyebrow: "Open software",
+    eyebrow: "Open source software",
     title: "From phones to HPC clusters",
     text: "SEGUL, NAHPU, ULLAR, and the MDD app make genomic analysis and biodiversity data management efficient and accessible through user-friendly applications and command-line tools.",
     liveStat: "code_changes.totals.additions",
     statLabel: "lines of code added across public repositories",
     note: "SEGUL received the 2024 Ernst Mayr Award (SSB)",
-    image: nahpuDesktop,
-    alt: "NAHPU field catalog media gallery on desktop",
     href: "/software",
     span: "lg:col-span-4",
   },
@@ -338,12 +336,16 @@ const researchQuestions = [
         {highlights.map((h) => (
           <a href={h.href} class={`${cardClasses} ${h.span}`}>
             <div class="h-56 overflow-hidden bg-forest-100 dark:bg-forest-900 sm:h-64">
-              <Image
-                src={h.image}
-                alt={h.alt}
-                width={900}
-                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              />
+              {h.image ? (
+                <Image
+                  src={h.image}
+                  alt={h.alt ?? ""}
+                  width={900}
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+              ) : (
+                <AppLineup />
+              )}
             </div>
             <div class="flex flex-1 flex-col p-6">
               <p class="text-xs font-semibold uppercase tracking-widest text-moss-700 dark:text-moss-300">

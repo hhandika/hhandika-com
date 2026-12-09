@@ -1,0 +1,89 @@
+---
+import { Image } from "astro:assets";
+import cntl from "cntl";
+import alignmentViewer from "../assets/img/segul/segui-phone-alignment-viewer.webp";
+import seguiLogo from "../assets/logos/segui.svg";
+import nahpuLogo from "../assets/logos/nahpu.svg";
+import ullarLogo from "../assets/logos/ullar.svg";
+import mddLogo from "../assets/logos/mdd.svg";
+import lepiverseLogo from "../assets/logos/lepiverse.svg";
+
+const apps = [
+  { name: "SEGUL", logo: seguiLogo, round: false },
+  { name: "NAHPU", logo: nahpuLogo, round: false },
+  { name: "ULLAR", logo: ullarLogo, round: false },
+  { name: "MDD", logo: mddLogo, round: true },
+  { name: "BioCosmos", logo: lepiverseLogo, round: false },
+];
+
+const label = `App icons for ${apps.map((a) => a.name).join(", ")}, beside the SEGUI alignment viewer on a phone`;
+
+const logoClasses = cntl`
+  h-11
+  w-11
+  bg-white
+  object-cover
+  shadow-md
+  shadow-forest-950/15
+  lg:h-16
+  lg:w-16
+`;
+
+const phoneClasses = cntl`
+  absolute
+  right-4
+  top-6
+  w-24
+  -rotate-[4deg]
+  rounded-[22px]
+  bg-forest-950
+  p-[3px]
+  shadow-2xl
+  shadow-forest-950/30
+  ring-1
+  ring-forest-950/10
+  transition
+  duration-500
+  group-hover:-translate-y-1
+  dark:bg-forest-700
+  dark:ring-forest-100/10
+  sm:right-6
+  sm:w-28
+  lg:right-16
+  lg:w-40
+  lg:rounded-[28px]
+`;
+---
+
+<div
+  class="relative flex h-full items-center bg-gradient-to-br from-moss-100 to-forest-200 dark:from-moss-950 dark:to-forest-900"
+  role="img"
+  aria-label={label}
+>
+  <ul class="ml-4 grid grid-cols-3 gap-x-1.5 gap-y-3 sm:ml-8 sm:gap-x-3 lg:ml-10 lg:gap-x-5">
+    {
+      apps.map((app) => (
+        <li class="flex w-14 flex-col items-center lg:w-20">
+          <Image
+            src={app.logo}
+            alt=""
+            width={128}
+            height={128}
+            class={`${logoClasses} ${app.round ? "rounded-full" : "rounded-[11px] lg:rounded-[15px]"}`}
+          />
+          <span class="mt-1.5 text-[11px] font-semibold text-forest-800 dark:text-forest-200 lg:text-xs">
+            {app.name}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  <div class={phoneClasses}>
+    <Image
+      src={alignmentViewer}
+      alt=""
+      width={400}
+      class="block w-full rounded-[19px] lg:rounded-[25px]"
+    />
+  </div>
+</div>
