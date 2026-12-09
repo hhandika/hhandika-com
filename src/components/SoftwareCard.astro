@@ -26,6 +26,10 @@ interface CardProps {
   /** Repos (owner/name) whose commits and line changes are summed and listed. */
   metricRepos?: string[];
   screenshots?: Screenshot[];
+  /** App icon shown as a badge over the bottom edge of the screenshots. */
+  logo?: ImageMetadata;
+  /** Clip the badge to a circle for round logos. */
+  logoShape?: "rounded" | "circle";
 }
 
 const {
@@ -38,7 +42,11 @@ const {
   install,
   metricRepos = [],
   screenshots = [],
+  logo,
+  logoShape = "rounded",
 } = Astro.props as CardProps;
+
+const hasShots = screenshots.length > 0;
 
 const stats = await loadStats();
 const projectHtml = projectStatsHtml(stats, metricRepos);
@@ -69,6 +77,21 @@ const shotClasses = cntl`
   object-contain
   shadow-sm
   sm:h-72
+`;
+
+const logoClasses = cntl`
+  h-[88px]
+  w-[88px]
+  border-4
+  border-moss-50
+  bg-moss-50
+  object-cover
+  shadow-lg
+  shadow-forest-950/20
+  dark:border-forest-950
+  dark:bg-forest-950
+  ${logoShape === "circle" ? "rounded-full" : "rounded-[22px]"}
+  ${hasShots ? "absolute -top-11 left-6 z-10" : "mb-4"}
 `;
 
 const asideLabelClasses = cntl`
@@ -129,7 +152,13 @@ const platformClasses = cntl`
       </div>
     )
   }
-  <div class="grid gap-6 p-6 lg:grid-cols-[1fr_16rem]">
+  <div
+    class:list={[
+      "relative grid gap-6 p-6 lg:grid-cols-[1fr_16rem]",
+      logo && hasShots && "pt-16",
+    ]}
+  >
+    {logo && <Image src={logo} alt="" width={176} height={176} class={logoClasses} />}
     <div>
       <h3 class={titleClasses}>{title}</h3>
       <p class={subtitleClasses}>{subtitle}</p>

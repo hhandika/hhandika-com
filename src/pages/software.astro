@@ -44,6 +44,11 @@ import lepiverseMorphospace from "../assets/img/biocosmos/lepiverse-morphospace-
 import lepiverseGenetics from "../assets/img/biocosmos/lepiverse-genetics-danaus.jpg";
 import lepiverseTaxonomy from "../assets/img/biocosmos/lepiverse-taxonomy-danaus.jpg";
 import lepiverseLiterature from "../assets/img/biocosmos/lepiverse-literature-lycaenidae.jpg";
+import seguiLogo from "../assets/logos/segui.svg";
+import nahpuLogo from "../assets/logos/nahpu.svg";
+import ullarLogo from "../assets/logos/ullar.svg";
+import mddLogo from "../assets/logos/mdd.svg";
+import lepiverseLogo from "../assets/logos/lepiverse.svg";
 
 const cardDescriptonClasses = cntl`
   mt-4
@@ -79,6 +84,7 @@ const cardDescriptonClasses = cntl`
     <SoftwareLayout>
       <SoftwareCard
         title="SEGUL"
+        logo={seguiLogo}
         subtitle="A cross-platform phylogenomic tool"
         platform={[
           "Desktop GUI",
@@ -129,6 +135,7 @@ const cardDescriptonClasses = cntl`
       <SoftwareLayout>
         <SoftwareCard
           title="NAHPU"
+          logo={nahpuLogo}
           subtitle="A cross-platform field catalog for natural history collections"
           platform={["Mobile app", "Desktop app"]}
           stack={["Dart", "Flutter", "Rust"]}
@@ -171,6 +178,7 @@ const cardDescriptonClasses = cntl`
       <SoftwareLayout>
         <SoftwareCard
           title="ULLAR"
+          logo={ullarLogo}
           subtitle="An Ultrafast, scaLable, Accessible, and Reproducible pipeline for phylogenomics"
           platform={["Command-line app", "Python package"]}
           stack={["Rust"]}
@@ -204,6 +212,8 @@ const cardDescriptonClasses = cntl`
         <SoftwareLayout>
           <SoftwareCard
             title="MDD app"
+            logo={mddLogo}
+            logoShape="circle"
             subtitle="Mobile, desktop, and web apps for the ASM's Mammal Diversity Database"
             platform={["Mobile app", "Desktop app", "Responsive website"]}
             stack={["Dart", "Flutter", "Rust", "TypeScript", "Astro"]}
@@ -245,6 +255,7 @@ const cardDescriptonClasses = cntl`
         <SoftwareLayout>
           <SoftwareCard
             title="BioCosmos"
+            logo={lepiverseLogo}
             subtitle="AI-powered search and trait exploration for natural history collections"
             platform={["Web app", "API server"]}
             stack={["Python", "TypeScript", "Next.js"]}
