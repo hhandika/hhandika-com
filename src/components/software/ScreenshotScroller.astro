@@ -1,0 +1,289 @@
+---
+import cntl from "cntl";
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
+
+export interface Screenshot {
+  /** A plain URL (e.g. an animated GIF in public/) skips image optimization. */
+  src: ImageMetadata | string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
+interface Props {
+  title: string;
+  screenshots: Screenshot[];
+}
+
+const { title, screenshots } = Astro.props;
+
+const stripId = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-shots`;
+
+const stripClasses = cntl`
+  strip
+  relative
+  flex
+  snap-x
+  snap-mandatory
+  scroll-px-3
+  gap-3
+  overflow-x-auto
+  overscroll-x-contain
+  p-3
+  outline-none
+  [scrollbar-width:none]
+  focus-visible:ring-2
+  focus-visible:ring-inset
+  focus-visible:ring-forest-500
+  [&::-webkit-scrollbar]:hidden
+`;
+
+const shotClasses = cntl`
+  h-56
+  w-auto
+  shrink-0
+  snap-start
+  select-none
+  rounded-xl
+  border
+  border-moss-900/10
+  object-contain
+  shadow-sm
+  sm:h-72
+`;
+
+const smallButtonClasses = cntl`
+  grid
+  h-8
+  w-8
+  shrink-0
+  place-items-center
+  rounded-full
+  bg-white/80
+  text-forest-900
+  ring-1
+  ring-forest-950/10
+  transition
+  hover:bg-white
+  focus-visible:outline-none
+  focus-visible:ring-2
+  focus-visible:ring-forest-500
+  disabled:cursor-default
+  disabled:opacity-35
+  dark:bg-forest-950/70
+  dark:text-forest-50
+  dark:ring-forest-100/15
+  dark:hover:bg-forest-900
+`;
+
+const chevronLeft = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>`;
+const chevronRight = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5"/></svg>`;
+---
+
+<div
+  data-scroller
+  data-overflow="false"
+  data-at-start
+  class="relative bg-moss-100/70 dark:bg-moss-950/60"
+>
+  <div
+    id={stripId}
+    class={stripClasses}
+    tabindex="0"
+    role="region"
+    aria-label={`${title} screenshots`}
+  >
+    {
+      screenshots.map((shot) =>
+        typeof shot.src === "string" ? (
+          <img
+            src={shot.src}
+            alt={shot.alt}
+            width={shot.width}
+            height={shot.height}
+            loading="lazy"
+            draggable="false"
+            class={shotClasses}
+          />
+        ) : (
+          <Image
+            src={shot.src}
+            alt={shot.alt}
+            height={640}
+            draggable="false"
+            class={shotClasses}
+          />
+        ),
+      )
+    }
+  </div>
+
+  {
+    screenshots.length > 1 && (
+      <div class="control flex items-center gap-3 pb-3 pl-32 pr-3 sm:pl-36">
+        <div
+          data-rail
+          class="group/rail relative flex-1 cursor-pointer touch-none py-2"
+          aria-hidden="true"
+        >
+          <div class="h-1 rounded-full bg-moss-300/60 transition-[height] group-hover/rail:h-1.5 dark:bg-moss-800">
+            <div
+              data-thumb
+              class="absolute top-1/2 h-1 -translate-y-1/2 rounded-full bg-forest-700 transition-[height] group-hover/rail:h-1.5 dark:bg-forest-300"
+            />
+          </div>
+        </div>
+        <button
+          type="button"
+          data-prev
+          class={smallButtonClasses}
+          aria-controls={stripId}
+          aria-label={`Previous ${title} screenshots`}
+          set:html={chevronLeft}
+        />
+        <button
+          type="button"
+          data-next
+          class={smallButtonClasses}
+          aria-controls={stripId}
+          aria-label={`Next ${title} screenshots`}
+          set:html={chevronRight}
+        />
+      </div>
+    )
+  }
+</div>
+
+<style>
+  [data-overflow="false"] .control {
+    display: none;
+  }
+
+  [data-dragging] .strip {
+    scroll-snap-type: none;
+    cursor: grabbing;
+  }
+  [data-overflow="true"] .strip {
+    cursor: grab;
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const behavior = (): ScrollBehavior => (reduceMotion.matches ? "auto" : "smooth");
+
+  function initScroller(root: HTMLElement) {
+    const strip = root.querySelector<HTMLElement>(".strip")!;
+    const prev = root.querySelector<HTMLButtonElement>("[data-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-next]");
+    const rail = root.querySelector<HTMLElement>("[data-rail]");
+    const thumb = root.querySelector<HTMLElement>("[data-thumb]");
+    const shots = Array.from(strip.children) as HTMLElement[];
+
+    const maxScroll = () => strip.scrollWidth - strip.clientWidth;
+
+    function update() {
+      const max = maxScroll();
+      const overflow = max > 1;
+      const atStart = strip.scrollLeft <= 1;
+      const atEnd = strip.scrollLeft >= max - 1;
+      root.dataset.overflow = String(overflow);
+      root.toggleAttribute("data-at-start", atStart);
+      root.toggleAttribute("data-at-end", atEnd);
+      if (prev) prev.disabled = atStart;
+      if (next) next.disabled = atEnd;
+
+      if (thumb) {
+        const visible = strip.clientWidth / strip.scrollWidth;
+        const progress = max > 0 ? strip.scrollLeft / max : 0;
+        thumb.style.width = `${visible * 100}%`;
+        thumb.style.left = `${progress * (1 - visible) * 100}%`;
+      }
+    }
+
+    const page = (dir: 1 | -1) =>
+      strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: behavior() });
+    prev?.addEventListener("click", () => page(-1));
+    next?.addEventListener("click", () => page(1));
+
+    let frame = 0;
+    strip.addEventListener(
+      "scroll",
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+    new ResizeObserver(update).observe(strip);
+    shots.forEach((s) => s.addEventListener("load", update, { once: true }));
+    update();
+
+    // Settle on a snap point after a drag ends.
+    const endDrag = () => {
+      const left = strip.scrollLeft;
+      delete root.dataset.dragging;
+      strip.scrollLeft = left;
+      const nearest = shots.reduce((a, b) =>
+        Math.abs(b.offsetLeft - 12 - left) < Math.abs(a.offsetLeft - 12 - left) ? b : a,
+      );
+      strip.scrollTo({ left: Math.min(nearest.offsetLeft - 12, maxScroll()), behavior: behavior() });
+    };
+
+    // Mouse drag on the strip; touch keeps native scrolling.
+    strip.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0 || maxScroll() <= 1) return;
+      const startX = e.clientX;
+      const startLeft = strip.scrollLeft;
+      let moved = false;
+      const move = (ev: PointerEvent) => {
+        const dx = ev.clientX - startX;
+        if (!moved && Math.abs(dx) < 4) return;
+        if (!moved) {
+          moved = true;
+          root.dataset.dragging = "";
+          strip.setPointerCapture(e.pointerId);
+        }
+        strip.scrollLeft = startLeft - dx;
+      };
+      const up = () => {
+        strip.removeEventListener("pointermove", move);
+        strip.removeEventListener("pointerup", up);
+        strip.removeEventListener("pointercancel", up);
+        if (moved) endDrag();
+      };
+      strip.addEventListener("pointermove", move);
+      strip.addEventListener("pointerup", up);
+      strip.addEventListener("pointercancel", up);
+    });
+
+    // Click the rail to jump; drag anywhere on it to scrub.
+    rail?.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      rail.setPointerCapture(e.pointerId);
+      root.dataset.dragging = "";
+      const scrub = (clientX: number) => {
+        const box = rail.getBoundingClientRect();
+        const visible = strip.clientWidth / strip.scrollWidth;
+        const usable = box.width * (1 - visible);
+        const x = clientX - box.left - (box.width * visible) / 2;
+        strip.scrollLeft = (Math.max(0, Math.min(usable, x)) / usable) * maxScroll();
+      };
+      scrub(e.clientX);
+      const move = (ev: PointerEvent) => scrub(ev.clientX);
+      const up = () => {
+        rail.removeEventListener("pointermove", move);
+        rail.removeEventListener("pointerup", up);
+        rail.removeEventListener("pointercancel", up);
+        endDrag();
+      };
+      rail.addEventListener("pointermove", move);
+      rail.addEventListener("pointerup", up);
+      rail.addEventListener("pointercancel", up);
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-scroller]").forEach(initScroller);
+</script>

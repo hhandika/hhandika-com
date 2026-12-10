@@ -4,15 +4,8 @@ import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import CardLink from "./buttons/CardLink.astro";
 import LiveStatsScript from "./github/LiveStatsScript.astro";
+import ScreenshotScroller, { type Screenshot } from "./software/ScreenshotScroller.astro";
 import { loadStats, projectStatsHtml } from "../scripts/github-stats";
-
-interface Screenshot {
-  /** A plain URL (e.g. an animated GIF in public/) skips image optimization. */
-  src: ImageMetadata | string;
-  alt: string;
-  width?: number;
-  height?: number;
-}
 
 interface CardProps {
   title: string;
@@ -66,19 +59,6 @@ const subtitleClasses = cntl`
   dark:text-moss-200
 `;
 
-const shotClasses = cntl`
-  h-56
-  w-auto
-  shrink-0
-  snap-start
-  rounded-xl
-  border
-  border-moss-900/10
-  object-contain
-  shadow-sm
-  sm:h-72
-`;
-
 const logoClasses = cntl`
   h-[88px]
   w-[88px]
@@ -128,30 +108,7 @@ const platformClasses = cntl`
 ---
 
 <div>
-  {
-    screenshots.length > 0 && (
-      <div
-        class="flex snap-x gap-3 overflow-x-auto bg-moss-100/70 p-3 dark:bg-moss-950/60"
-        tabindex="0"
-        aria-label={`${title} screenshots`}
-      >
-        {screenshots.map((shot) =>
-          typeof shot.src === "string" ? (
-            <img
-              src={shot.src}
-              alt={shot.alt}
-              width={shot.width}
-              height={shot.height}
-              loading="lazy"
-              class={shotClasses}
-            />
-          ) : (
-            <Image src={shot.src} alt={shot.alt} height={640} class={shotClasses} />
-          ),
-        )}
-      </div>
-    )
-  }
+  {hasShots && <ScreenshotScroller title={title} screenshots={screenshots} />}
   <div
     class:list={[
       "relative grid gap-6 p-6 lg:grid-cols-[1fr_16rem]",
