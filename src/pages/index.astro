@@ -2,7 +2,6 @@
 import Layout from "../layouts/Layout.astro";
 import profilePhoto from "../assets/img/profile.webp";
 import lenomys from "../assets/img/lenomys-meyeri.jpg";
-import lepiverseHome from "../assets/img/biocosmos/lepiverse-home.jpg";
 import latimojongValley from "../assets/img/latimojong-valley.webp";
 import expeditionTeam from "../assets/img/leadership/expedition-team.jpg";
 import fieldCampSelfie from "../assets/img/leadership/field-camp-selfie.jpg";
@@ -17,6 +16,7 @@ import FieldGraphic from "../components/svg/FieldGraphic.astro";
 import GithubProfileCard from "../components/github/GithubProfileCard.astro";
 import LiveStat from "../components/github/LiveStat.astro";
 import AppLineup from "../components/AppLineup.astro";
+import DorsalEmbedding from "../components/DorsalEmbedding.astro";
 import { expeditions, upcomingExpeditions } from "../scripts/fieldwork";
 
 const keywordClasses = cntl`
@@ -126,8 +126,7 @@ const highlights = [
     text: "I use image embeddings to study coloration phenotypes from digitized specimens and test evolutionary hypotheses at scale.",
     stat: "619,739",
     statLabel: "specimen images across 9,342 species",
-    image: lepiverseHome,
-    alt: "Lepiverse, an AI-powered butterfly specimen explorer",
+    visual: "embedding",
     href: "/projects#ai",
     span: "lg:col-span-2",
   },
@@ -343,6 +342,8 @@ const researchQuestions = [
                   width={900}
                   class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                 />
+              ) : h.visual === "embedding" ? (
+                <DorsalEmbedding />
               ) : (
                 <AppLineup />
               )}

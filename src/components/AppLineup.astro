@@ -1,7 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import cntl from "cntl";
-import alignmentViewer from "../assets/img/segul/segui-phone-alignment-viewer.webp";
+import seguiShot from "../assets/img/segul/segui-phone-alignment-viewer.webp";
+import nahpuShot from "../assets/img/nahpu/phone-home-screen.webp";
+import mddShot from "../assets/img/mdd/app-taxonomy-tree.webp";
+import morphospaceShot from "../assets/img/biocosmos/lepiverse-morphospace-lycaenidae.jpg";
 import seguiLogo from "../assets/logos/segui.svg";
 import nahpuLogo from "../assets/logos/nahpu.svg";
 import ullarLogo from "../assets/logos/ullar.svg";
@@ -16,7 +19,60 @@ const apps = [
   { name: "BioCosmos", logo: lepiverseLogo, round: false },
 ];
 
-const label = `App icons for ${apps.map((a) => a.name).join(", ")}, beside the SEGUI alignment viewer on a phone`;
+// Back to front. Positions are written out in full so Tailwind can find them.
+const phones = [
+  {
+    src: mddShot,
+    name: "MDD taxonomy tree",
+    position: cntl`
+      right-16
+      top-[3.25rem]
+      z-10
+      -rotate-[7deg]
+      group-hover:-translate-x-1.5
+      group-hover:-rotate-[9deg]
+      lg:right-[9.5rem]
+      lg:top-28
+      lg:group-hover:-translate-x-3
+      xl:right-[11.5rem]
+    `,
+  },
+  {
+    src: nahpuShot,
+    name: "NAHPU home screen",
+    position: cntl`
+      right-9
+      top-11
+      z-20
+      -rotate-1
+      group-hover:-translate-y-1
+      lg:right-[5.5rem]
+      lg:top-24
+      xl:right-[6.5rem]
+    `,
+  },
+  {
+    src: seguiShot,
+    name: "SEGUI alignment viewer",
+    position: cntl`
+      right-2
+      top-9
+      z-30
+      rotate-[6deg]
+      group-hover:translate-x-1.5
+      group-hover:rotate-[8deg]
+      lg:right-5
+      lg:top-20
+      lg:group-hover:translate-x-3
+      xl:right-6
+    `,
+  },
+];
+
+const label = `App icons for ${apps.map((a) => a.name).join(", ")}, beside screenshots of the ${phones
+  .map((p) => p.name)
+  .reverse()
+  .join(", ")} on phones and the BioCosmos coloration morphospace in a browser`;
 
 const logoClasses = cntl`
   h-11
@@ -28,38 +84,56 @@ const logoClasses = cntl`
   lg:w-16
 `;
 
-const phoneClasses = cntl`
+const frameClasses = cntl`
   absolute
-  right-4
-  top-6
-  w-24
-  -rotate-[4deg]
-  rounded-[22px]
   bg-forest-950
   p-[3px]
-  shadow-2xl
+  shadow-xl
   shadow-forest-950/30
   ring-1
   ring-forest-950/10
   transition
   duration-500
-  group-hover:-translate-y-1
+  motion-reduce:transition-none
   dark:bg-forest-700
   dark:ring-forest-100/10
-  sm:right-6
-  sm:w-28
-  lg:right-16
-  lg:w-40
-  lg:rounded-[28px]
+`;
+
+const phoneClasses = cntl`
+  ${frameClasses}
+  w-14
+  rounded-[14px]
+  lg:w-24
+  lg:rounded-[22px]
+  xl:w-28
+  xl:rounded-[24px]
+`;
+
+const windowClasses = cntl`
+  ${frameClasses}
+  right-2
+  top-3
+  z-0
+  w-28
+  md:w-32
+  -rotate-3
+  rounded-lg
+  group-hover:-translate-y-1
+  lg:right-12
+  lg:top-4
+  lg:w-60
+  lg:rounded-xl
+  xl:right-20
+  xl:w-72
 `;
 ---
 
 <div
-  class="relative flex h-full items-center bg-gradient-to-br from-moss-100 to-forest-200 dark:from-moss-950 dark:to-forest-900"
+  class="relative flex h-full items-center overflow-hidden bg-gradient-to-br from-moss-100 to-forest-200 dark:from-moss-950 dark:to-forest-900"
   role="img"
   aria-label={label}
 >
-  <ul class="ml-4 grid grid-cols-3 gap-x-1.5 gap-y-3 sm:ml-8 sm:gap-x-3 lg:ml-10 lg:gap-x-5">
+  <ul class="relative z-40 ml-4 grid grid-cols-3 gap-x-1.5 gap-y-3 sm:ml-8 sm:gap-x-3 md:ml-4 md:gap-x-1.5 lg:ml-10 lg:gap-x-5">
     {
       apps.map((app) => (
         <li class="flex w-14 flex-col items-center lg:w-20">
@@ -77,12 +151,24 @@ const phoneClasses = cntl`
       ))
     }
   </ul>
-  <div class={phoneClasses}>
+  <div class={windowClasses}>
     <Image
-      src={alignmentViewer}
+      src={morphospaceShot}
       alt=""
-      width={400}
-      class="block w-full rounded-[19px] lg:rounded-[25px]"
+      width={900}
+      class="block w-full rounded-[5px] lg:rounded-[9px]"
     />
   </div>
+  {
+    phones.map((phone) => (
+      <div class={`${phoneClasses} ${phone.position}`}>
+        <Image
+          src={phone.src}
+          alt=""
+          width={320}
+          class="block w-full rounded-[11px] lg:rounded-[19px] xl:rounded-[21px]"
+        />
+      </div>
+    ))
+  }
 </div>

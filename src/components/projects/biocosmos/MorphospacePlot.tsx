@@ -6,6 +6,7 @@ import * as Plot from "@observablehq/plot";
 import { useEffect, useRef, useState } from "preact/hooks";
 import ViewToggle from "./ViewToggle";
 import "./plots.css";
+import { FAMILY_PALETTE_DARK, FAMILY_PALETTE_LIGHT } from "../../../scripts/biocosmos-palette";
 
 type Row = [string, number, number | null, number | null, number | null, number | null];
 interface Data {
@@ -18,8 +19,8 @@ type Mode = "dorsal" | "ventral" | "both";
 // ColorBrewer Dark2, in the same family order as the publication figure.
 // On the light background, green, yellow, and gray are darkened to reach
 // 3:1 (WCAG 1.4.11); the dark background keeps the original hues.
-const PALETTE_DARK = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e", "#e6ab02", "#9a9a9a"];
-const PALETTE_LIGHT = ["#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#5d8a1a", "#a67c00", "#767676"];
+const PALETTE_DARK = FAMILY_PALETTE_DARK;
+const PALETTE_LIGHT = FAMILY_PALETTE_LIGHT;
 const isDark = () => document.documentElement.classList.contains("dark");
 const DURATION = 1800; // slow, gentle transitions
 const RADIUS = 2.4;

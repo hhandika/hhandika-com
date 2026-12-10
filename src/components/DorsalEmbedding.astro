@@ -1,0 +1,144 @@
+---
+// Dorsal wing image embeddings (species centroids, first two PCs) with a few
+// butterflies called out. Drawn at build time from the BioCosmos data file.
+import morphospace from "../../public/data/biocosmos/morphospace.json";
+import { FAMILY_PALETTE_DARK, FAMILY_PALETTE_LIGHT } from "../scripts/biocosmos-palette";
+
+type Row = [string, number, number | null, number | null, number | null, number | null];
+
+const W = 400;
+const H = 280;
+const PAD = 12;
+
+const rows = (morphospace.species as Row[]).filter(
+  (r): r is [string, number, number, number, number | null, number | null] =>
+    r[2] !== null && r[3] !== null,
+);
+const xs = rows.map((r) => r[2]);
+const ys = rows.map((r) => r[3]);
+const [x0, x1] = [Math.min(...xs), Math.max(...xs)];
+const [y0, y1] = [Math.min(...ys), Math.max(...ys)];
+const sx = (x: number) => PAD + ((x - x0) / (x1 - x0)) * (W - 2 * PAD);
+const sy = (y: number) => H - PAD - ((y - y0) / (y1 - y0)) * (H - 2 * PAD);
+
+// One path per family: zero-length segments with round caps draw the dots.
+// Points that round to the same pixel within a family are drawn once. Larger
+// families go first so smaller ones stay visible on top.
+const families = morphospace.families.map((name, i) => ({
+  name,
+  light: FAMILY_PALETTE_LIGHT[i],
+  dark: FAMILY_PALETTE_DARK[i],
+  count: 0,
+  seen: new Set<string>(),
+  d: "",
+}));
+for (const r of rows) {
+  const fam = families[r[1]];
+  fam.count += 1;
+  const key = `${Math.round(sx(r[2]))} ${Math.round(sy(r[3]))}`;
+  if (fam.seen.has(key)) continue;
+  fam.seen.add(key);
+  fam.d += `M${key}h0`;
+}
+const layers = families.filter((f) => f.count > 0).sort((a, b) => b.count - a.count);
+// Family names for the description, in the data file's order with "Other" last.
+const named = families.filter((f) => f.count > 0);
+
+// Called-out species and where their thumbnails sit, in viewBox units.
+const picks = [
+  { name: "Heliconius melpomene", slug: "heliconius-melpomene", at: [185, 34] },
+  { name: "Danaus plexippus", slug: "danaus-plexippus", at: [265, 78] },
+  { name: "Papilio glaucus", slug: "papilio-glaucus", at: [340, 150] },
+  { name: "Battus philenor", slug: "battus-philenor", at: [200, 218] },
+];
+const index = new Map(rows.map((r) => [r[0].toLowerCase(), r]));
+const callouts = picks.flatMap((p) => {
+  const r = index.get(p.name.toLowerCase());
+  if (!r) return [];
+  return [{ ...p, x: sx(r[2]), y: sy(r[3]) }];
+});
+
+const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(2)}%`;
+const speciesCount = rows.length.toLocaleString("en-US");
+const list = new Intl.ListFormat("en", { type: "conjunction" });
+const label = `Dorsal wing image embeddings of ${speciesCount} butterfly species on the first two principal components, colored by family (${list.format(named.map((f) => f.name))}), with ${list.format(
+  callouts.map((c) => c.name),
+)} highlighted together in one region of the space`;
+---
+
+<div
+  class="relative h-full w-full overflow-hidden bg-gradient-to-br from-mist-50 to-moss-100 dark:from-forest-950 dark:to-moss-950"
+  role="img"
+  aria-label={label}
+>
+  <svg
+    viewBox={`0 0 ${W} ${H}`}
+    preserveAspectRatio="none"
+    class="absolute inset-0 h-full w-full"
+    aria-hidden="true"
+  >
+    {
+      layers.map((f) => (
+        <path
+          d={f.d}
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-opacity="0.45"
+          vector-effect="non-scaling-stroke"
+          class="family"
+          style={`--light:${f.light};--dark:${f.dark}`}
+        />
+      ))
+    }
+    {
+      callouts.map((c) => (
+        <line
+          x1={c.x}
+          y1={c.y}
+          x2={c.at[0]}
+          y2={c.at[1]}
+          stroke="currentColor"
+          stroke-width="1"
+          vector-effect="non-scaling-stroke"
+          class="text-forest-800/60 dark:text-moss-200/60"
+        />
+      ))
+    }
+    {
+      callouts.map((c) => (
+        <path
+          d={`M${c.x} ${c.y}h0`}
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linecap="round"
+          vector-effect="non-scaling-stroke"
+          class="text-forest-950 dark:text-white"
+        />
+      ))
+    }
+  </svg>
+  {
+    callouts.map((c) => (
+      <img
+        src={`/images/biocosmos/mimicry/${c.slug}.webp`}
+        alt=""
+        width="160"
+        height="160"
+        loading="lazy"
+        class="absolute h-12 w-12 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white object-contain p-0.5 shadow-md shadow-forest-950/20 ring-2 ring-white transition duration-500 group-hover:scale-110 motion-reduce:transition-none dark:bg-forest-900 dark:ring-forest-800 sm:h-14 sm:w-14"
+        style={`left:${pct(c.at[0], W)};top:${pct(c.at[1], H)}`}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .family {
+    color: var(--light);
+  }
+  :global(.dark) .family {
+    color: var(--dark);
+  }
+</style>
