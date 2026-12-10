@@ -1,0 +1,85 @@
+---
+// Field-journal layout: three upright rodent photos in an evenly overlapped
+// row on the left, framed like the app screenshots on the software card, and
+// one broad mountain on the right, after the hero's fieldwork graphic.
+// Prints stay small enough for the 500 px Lenomys source to look sharp at 2x.
+import { Image } from "astro:assets";
+import cntl from "cntl";
+import lenomys from "../assets/img/lenomys-meyeri.jpg";
+import bunomysCoelestis from "../assets/img/bunomys-coelestis-bawakaraeng.webp";
+import bunomysPenitus from "../assets/img/bunomys-penitus-torompupu.webp";
+
+// Left to right, climbing like the ridge behind them. B. penitus sits on top
+// and overlaps only the outer 15% of its neighbours: past the B. coelestis
+// body, and before the Lenomys body.
+// Positions are written out in full so Tailwind can find them.
+const prints = [
+  {
+    src: bunomysCoelestis,
+    alt: "Bunomys coelestis on the forest floor of Mt. Bawakaraeng",
+    position: "left-[6%] top-[33%] z-10",
+  },
+  {
+    src: bunomysPenitus,
+    alt: "Bunomys penitus on a mossy log on Mt. Torompupu",
+    position: "left-[34.9%] top-[26%] z-30",
+  },
+  {
+    src: lenomys,
+    alt: "Lenomys meyeri, an endemic rat of Sulawesi",
+    position: "left-[63.8%] top-[19%] z-20",
+  },
+];
+
+const frameClasses = cntl`
+  absolute
+  w-[34%]
+  rounded-[12px]
+  bg-forest-950
+  p-[3px]
+  shadow-xl
+  shadow-forest-950/30
+  ring-1
+  ring-forest-950/10
+  transition
+  duration-500
+  group-hover:-translate-y-1
+  motion-reduce:transition-none
+  dark:bg-forest-700
+  dark:ring-forest-100/10
+`;
+---
+
+<div class="relative h-full w-full overflow-hidden bg-gradient-to-b from-mist-50 to-moss-100 dark:from-forest-950 dark:to-moss-950">
+  <svg
+    viewBox="0 0 400 120"
+    preserveAspectRatio="none"
+    class="pointer-events-none absolute inset-0 h-full w-full"
+    aria-hidden="true"
+  >
+    <path
+      class="fill-mist-400/50 dark:fill-mist-300/20"
+      d="M0 120V98L80 92L160 84L214 70L250 52L274 40L292 30L316 40L344 48L372 54L400 60V120Z"
+    ></path>
+    <path
+      class="fill-moss-500/45 dark:fill-moss-400/20"
+      d="M0 120V102L90 96L180 92L240 88L292 92L346 78L400 82V120Z"
+    ></path>
+  </svg>
+  <!-- A stage on the left keeps the row's proportions, and so its overlaps, at every width. -->
+  <div class="absolute inset-y-0 left-0 w-full sm:w-[60%] sm:max-w-[460px]">
+    {
+      prints.map((p) => (
+        <figure class={`${frameClasses} ${p.position}`}>
+          <Image
+            src={p.src}
+            alt={p.alt}
+            widths={[256, 384]}
+            sizes="(min-width: 640px) 156px, 34vw"
+            class="block aspect-[3/2] w-full rounded-[9px] object-cover"
+          />
+        </figure>
+      ))
+    }
+  </div>
+</div>
