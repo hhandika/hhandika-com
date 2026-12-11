@@ -20,6 +20,7 @@ const apps = [
 ];
 
 // Back to front. Positions are written out in full so Tailwind can find them.
+// Below 360px only the two front phones show, so they clear the app icons.
 const phones = [
   {
     src: mddShot,
@@ -28,6 +29,7 @@ const phones = [
       right-16
       top-[3.25rem]
       z-10
+      max-[359px]:hidden
       -rotate-[7deg]
       group-hover:-translate-x-1.5
       group-hover:-rotate-[9deg]
@@ -44,6 +46,7 @@ const phones = [
       right-9
       top-11
       z-20
+      max-[359px]:right-5
       -rotate-1
       group-hover:-translate-y-1
       lg:right-[5.5rem]
@@ -101,8 +104,8 @@ const frameClasses = cntl`
 
 const phoneClasses = cntl`
   ${frameClasses}
-  w-14
-  rounded-[14px]
+  w-16
+  rounded-[16px]
   lg:w-24
   lg:rounded-[22px]
   xl:w-28
@@ -114,8 +117,8 @@ const windowClasses = cntl`
   right-2
   top-3
   z-0
-  w-28
-  md:w-32
+  w-32
+  max-[359px]:hidden
   -rotate-3
   rounded-lg
   group-hover:-translate-y-1
@@ -133,7 +136,7 @@ const windowClasses = cntl`
   role="img"
   aria-label={label}
 >
-  <ul class="relative z-40 ml-4 grid grid-cols-3 gap-x-1.5 gap-y-3 sm:ml-8 sm:gap-x-3 md:ml-4 md:gap-x-1.5 lg:ml-10 lg:gap-x-5">
+  <ul class="relative z-40 ml-4 grid grid-cols-3 gap-x-1.5 gap-y-3 max-[359px]:ml-3 max-[359px]:gap-x-1 sm:ml-8 sm:gap-x-3 md:ml-4 md:gap-x-1.5 lg:ml-10 lg:gap-x-5">
     {
       apps.map((app) => (
         <li class="flex w-14 flex-col items-center lg:w-20">
@@ -151,6 +154,8 @@ const windowClasses = cntl`
       ))
     }
   </ul>
+  {/* Below lg the devices sit in a centered box so no space is left under them. */}
+  <div class="absolute inset-x-0 top-1/2 h-48 -translate-y-1/2 lg:inset-0 lg:h-auto lg:translate-y-0">
   <div class={windowClasses}>
     <Image
       src={morphospaceShot}
@@ -171,4 +176,5 @@ const windowClasses = cntl`
       </div>
     ))
   }
+  </div>
 </div>
