@@ -8,6 +8,7 @@ import PageDescription from "../components/PageDescription.astro";
 import PageSubtitle from "../components/PageSubtitle.astro";
 import SoftwareLayout from "../layouts/SoftwareLayout.astro";
 import SoftwareCard from "../components/SoftwareCard.astro";
+import SoftwareEcosystem from "../components/software/SoftwareEcosystem.astro";
 import cntl from "cntl";
 import LinkCard from "../components/LinkCard.astro";
 import CodeStats from "../components/github/CodeStats.astro";
@@ -71,6 +72,15 @@ const cardDescriptonClasses = cntl`
     </PageTitle>
     <CodeStats />
     <PageSubtitle subtitle="Selected Software Projects" />
+    <section class="mb-8" aria-labelledby="software-ecosystem">
+      <h3
+        id="software-ecosystem"
+        class="mb-3 font-serif text-xl text-moss-800 dark:text-moss-200"
+      >
+        Current software ecosystem
+      </h3>
+      <SoftwareEcosystem />
+    </section>
     <section class="mb-8" aria-labelledby="get-the-apps">
       <h3
         id="get-the-apps"

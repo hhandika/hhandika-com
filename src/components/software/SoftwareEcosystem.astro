@@ -1,0 +1,197 @@
+---
+// How the tools fit together: a workflow from the field to analysis and
+// traits, with the MDD app as a reference used at every stage. Each tool shows
+// its logo, its role, and a link to its publication, built from
+// src/content/publications/.
+import { Image } from "astro:assets";
+import nahpuLogo from "../../assets/logos/nahpu.svg";
+import mddLogo from "../../assets/logos/mdd.svg";
+import seguiLogo from "../../assets/logos/segui.svg";
+import ullarLogo from "../../assets/logos/ullar.svg";
+import lepiverseLogo from "../../assets/logos/lepiverse.svg";
+import {
+  citeAuthor,
+  doiUrl,
+  getPublication,
+  yearLabel,
+} from "../../lib/publications";
+
+interface Tool {
+  name: string;
+  logo: ImageMetadata;
+  round?: boolean;
+  role: string;
+  href: string;
+  /** Publication id in src/content/publications/. */
+  pub: string;
+}
+
+const stages: { label: string; tools: Tool[] }[] = [
+  {
+    label: "Collect",
+    tools: [
+      {
+        name: "NAHPU",
+        logo: nahpuLogo,
+        role: "Catalogs specimens, tissues, parasites, and media in the field",
+        href: "#nahpu",
+        pub: "nahpu",
+      },
+    ],
+  },
+  {
+    label: "Analyze",
+    tools: [
+      {
+        name: "SEGUL",
+        logo: seguiLogo,
+        role: "Summarizes and filters reads and alignments",
+        href: "#segul",
+        pub: "segul",
+      },
+      {
+        name: "ULLAR",
+        logo: ullarLogo,
+        role: "Runs a whole phylogenomic and population genomic pipeline",
+        href: "#ullar",
+        pub: "ullar",
+      },
+    ],
+  },
+  {
+    label: "Explore",
+    tools: [
+      {
+        name: "BioCosmos",
+        logo: lepiverseLogo,
+        role: "Turns specimen images into searchable traits",
+        href: "#biocosmos",
+        pub: "biocosmos",
+      },
+    ],
+  },
+];
+
+// Used at every stage, so it sits under the workflow.
+const reference: Tool = {
+  name: "MDD app",
+  logo: mddLogo,
+  round: true,
+  role: "Provides the current taxonomy of the world's mammals",
+  href: "#mdd-app",
+  pub: "burgin2025",
+};
+
+// Link to the article, then the preprint, then the code.
+async function withPub(tool: Tool) {
+  const pub = await getPublication(tool.pub);
+  return {
+    ...tool,
+    cite: `${citeAuthor(pub)}, ${yearLabel(pub).toLowerCase()}`,
+    pubUrl: doiUrl(pub.doi) ?? doiUrl(pub.preprint) ?? pub.github,
+  };
+}
+
+const ref = await withPub(reference);
+const resolved = await Promise.all(
+  stages.map(async (stage) => ({
+    ...stage,
+    tools: await Promise.all(stage.tools.map(withPub)),
+  })),
+);
+
+const toolNames = resolved.flatMap((s) => s.tools.map((t) => t.name));
+const summary = `My current tools form one workflow: ${resolved
+  .map((s) => `${s.label.toLowerCase()} (${s.tools.map((t) => t.name).join(" and ")})`)
+  .join(", then ")}. The ${ref.name} is a reference at every stage.`;
+// One grid column per tool, so every card is the same width and height; a
+// stage with two tools spans two columns. Full class names for Tailwind.
+const stageSpan: Record<number, string> = { 1: "", 2: "md:col-span-2" };
+const toolCols: Record<number, string> = { 1: "", 2: "md:grid-cols-2" };
+---
+
+<figure class="my-0" aria-label={summary}>
+  <ol
+    class="grid gap-3 md:grid-cols-4"
+    aria-label={`${toolNames.length} tools in ${resolved.length} stages`}
+  >
+    {
+      resolved.map((stage, i) => (
+        <li class={`relative flex flex-col ${stageSpan[stage.tools.length]}`}>
+          <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-moss-700 dark:text-moss-300">
+            {i + 1} · {stage.label}
+          </p>
+          <ul class={`grid flex-1 gap-3 ${toolCols[stage.tools.length]}`}>
+            {stage.tools.map((tool) => (
+              <li class="flex h-full flex-col rounded-2xl border border-forest-900/10 bg-white/70 p-4 shadow-sm dark:border-forest-100/10 dark:bg-forest-950/40">
+                <a
+                  href={tool.href}
+                  class="group flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-moss-500"
+                >
+                  <Image
+                    src={tool.logo}
+                    alt=""
+                    width={96}
+                    height={96}
+                    class={`h-11 w-11 shrink-0 ${tool.round ? "rounded-full" : "rounded-xl"}`}
+                  />
+                  <span class="font-semibold text-forest-900 group-hover:underline dark:text-forest-50">
+                    {tool.name}
+                  </span>
+                </a>
+                <p class="mt-2 flex-1 text-sm text-forest-700 dark:text-forest-200">
+                  {tool.role}
+                </p>
+                <a
+                  href={tool.pubUrl}
+                  class="mt-3 text-sm font-medium text-moss-700 underline decoration-moss-400/50 underline-offset-2 hover:decoration-moss-600 dark:text-moss-300 dark:decoration-moss-300/40"
+                >
+                  {tool.cite}
+                </a>
+              </li>
+            ))}
+          </ul>
+          {i < resolved.length - 1 && (
+            <span
+              aria-hidden="true"
+              class="absolute -right-3 top-16 z-10 hidden h-6 w-6 items-center justify-center rounded-full bg-paper text-moss-600 dark:bg-soil dark:text-moss-300 md:flex"
+            >
+              →
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+  <div class="mt-4">
+    <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-mist-600 dark:text-mist-300">
+      Reference
+    </p>
+    <div class="flex flex-col gap-3 rounded-2xl border border-mist-300/70 bg-mist-100/80 p-4 shadow-sm dark:border-mist-700/60 dark:bg-mist-900/40 sm:flex-row sm:items-center sm:gap-5">
+      <a
+        href={ref.href}
+        class="group flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-moss-500"
+      >
+        <Image
+          src={ref.logo}
+          alt=""
+          width={96}
+          height={96}
+          class="h-11 w-11 shrink-0 rounded-full"
+        />
+        <span class="font-semibold text-forest-900 group-hover:underline dark:text-forest-50">
+          {ref.name}
+        </span>
+      </a>
+      <p class="flex-1 text-sm text-forest-700 dark:text-forest-200">
+        {ref.role}
+      </p>
+      <a
+        href={ref.pubUrl}
+        class="text-sm font-medium text-moss-700 underline decoration-moss-400/50 underline-offset-2 hover:decoration-moss-600 dark:text-moss-300 dark:decoration-moss-300/40"
+      >
+        {ref.cite}
+      </a>
+    </div>
+  </div>
+</figure>

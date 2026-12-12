@@ -39,6 +39,9 @@ const {
   logoShape = "rounded",
 } = Astro.props as CardProps;
 
+// Anchor for links such as /software#segul, from the title.
+const id = title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
 const hasShots = screenshots.length > 0;
 
 const stats = await loadStats();
@@ -107,7 +110,7 @@ const platformClasses = cntl`
 `;
 ---
 
-<div>
+<div id={id} class="scroll-mt-24">
   {hasShots && <ScreenshotScroller title={title} screenshots={screenshots} />}
   <div
     class:list={[
