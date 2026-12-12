@@ -162,8 +162,26 @@ export function repoLanguages(
   return featured ? collapseOther(featured.languages, limit) : [];
 }
 
-function collapseOther(langs: Language[], limit: number): Language[] {
-  const head = langs.slice(0, limit).filter((l) => l.percentage >= 0.5);
+// Generated docs, not code: Flutter apps ship Roff man pages. The stats
+// generator also drops these; filtering here covers data written before that.
+const NOT_CODE = new Set(["Roff"]);
+
+/** Drops non-code languages and rescales the rest to 100%. */
+function codeOnly(langs: Language[]): Language[] {
+  const kept = langs.filter((l) => !NOT_CODE.has(l.name));
+  const total = kept.reduce((s, l) => s + l.percentage, 0);
+  return kept.length === langs.length || !total
+    ? kept
+    : kept.map((l) => ({ ...l, percentage: (l.percentage / total) * 100 }));
+}
+
+function collapseOther(all: Language[], limit: number): Language[] {
+  const langs = codeOnly(all);
+  // Keep a language whose label rounds to at least 0.5%, so dropping Roff
+  // lets the next language (C, 0.48%) take its place.
+  const head = langs
+    .slice(0, limit)
+    .filter((l) => Math.round(l.percentage * 10) / 10 >= 0.5);
   const rest = 100 - head.reduce((s, l) => s + l.percentage, 0);
   return rest >= 0.5
     ? [...head, { name: "Other", bytes: 0, color: null, percentage: rest }]
