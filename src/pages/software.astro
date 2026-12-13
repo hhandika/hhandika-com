@@ -92,93 +92,93 @@ const cardDescriptonClasses = cntl`
 
     <SoftwareLayout>
       <SoftwareCard
-        title="SEGUL"
-        logo={seguiLogo}
-        subtitle="A cross-platform phylogenomic tool"
-        platform={[
-          "Desktop GUI",
-          "Mobile app",
-          "Command-line app",
-          "Python package",
-          "Rust crate",
-        ]}
-        stack={["Rust", "Dart", "Flutter", "Python"]}
-        repo="https://github.com/hhandika/segul"
-        docs="https://www.segul.app/"
-        install="https://www.segul.app/docs/installation/intro"
-        metricRepos={["hhandika/segul", "hhandika/segui", "hhandika/pysegul"]}
+        title="NAHPU"
+        logo={nahpuLogo}
+        subtitle="A cross-platform field catalog for natural history collections"
+        platform={["Mobile app", "Desktop app"]}
+        stack={["Dart", "Flutter", "Rust"]}
+        repo="https://github.com/hhandika/nahpu"
+        docs="https://www.nahpu.app/"
+        install="https://nahpu.app/get-started/"
+        metricRepos={["nahpu/nahpu", "nahpu/nahpu_api"]}
         screenshots={[
-          { src: seguiDesktop, alt: "SEGUI on desktop set up to summarize genomic reads, with the tool list and file panel" },
-          { src: seguiDesktopAlignReport, alt: "SEGUI alignment summary report on desktop showing a histogram of locus length across 4,040 loci" },
-          { src: segulCliSummary, alt: "segul view summary in a terminal showing a histogram of sites per locus across the same 4,040 loci" },
-          { src: segulCliReadSummary, alt: "segul view summary in a terminal showing a complete read summary of six Bunomys read files: 10,816,688 reads, 91.4% Q30 bases, and a histogram of reads by mean quality score" },
-          { src: segulCliAlignment, alt: "segul view align in a terminal showing an Esselstyn 2021 UCE locus, 49 taxa by 813 sites, with colored bases" },
-          { src: seguiPhoneHome, alt: "SEGUI home screen on iPhone listing the tools" },
-          { src: seguiPhoneGenomics, alt: "SEGUI read summary tool on iPhone" },
-          { src: seguiPhoneViewer, alt: "SEGUI alignment viewer on Android showing a 5.4 million-site concatenated alignment" },
+          { src: nahpuHome, alt: "NAHPU home screen on a phone" },
+          { src: nahpuSpecimen, alt: "NAHPU specimen record on iPad in dark mode with identification, measurements, and specimen parts" },
+          { src: nahpuTemplate, alt: "NAHPU catalog template design on macOS" },
+          { src: nahpuDocExport, alt: "NAHPU document export on macOS with a print preview of specimen labels and QR codes" },
+          { src: nahpuCoordinates, alt: "Recording collecting-site coordinates in NAHPU" },
+          { src: nahpuMedia, alt: "NAHPU media gallery for specimen photographs" },
+          { src: nahpuStats, alt: "NAHPU record statistics on iPad in dark mode with charts of specimens by site, date, collecting method, and sex" },
+          { src: nahpuSpecimenPart, alt: "Specimen part records in NAHPU" },
+          { src: nahpuGraph, alt: "NAHPU record graph on a phone linking 585 species records in the Patah 2023 project to their collecting sites" },
         ]}
       >
         <p class={cardDescriptonClasses}>
-          We develop SEGUL (SEquence and Genomic UtiLities) to address the need
-          for a high-performance and accessible phylogenomic tool. It features a
-          growing list of high-performance, memory-efficient solutions for
-          genomic data exploration, cleaning, filtering, and conversion tasks.
-          We designed SEGUL to handle large-scale phylogenomic datasets
-          involving thousands of loci and hundreds of samples. Additionally, it
-          is capable of handling small Sanger sequences effectively. It scales
-          from smartphones, tablets, and personal computers to high-performance
-          computing clusters. It is available as a command-line app, mobile and
-          desktop GUI, and packages for Rust and Python. Using the SEGUL library
-          in other languages is also possible using the Rust interface, such as
-          in R using <LinkCard
-            text="extendr"
-            url="https://extendr.github.io/"
-          />. It is a practical solution to typical phylogenomic data analyses
-          and a proof of concept for scalable, cross-platform genomic software.
-          SEGUL received the Society of Systematic Biologists' 2024 Ernst Mayr
-          Award.
+          The NAHPU project is a collaborative effort to develop a digital
+          field catalog for natural history collection. We designed it to
+          streamline data collection from fieldwork to the museum database. It
+          minimizes information loss and lack of integration between
+          specimens, collecting efforts, and derivative data (e.g.,
+          photographs and sound recording). We aim to foster international
+          collaboration and improved reproducibility through rich, consistent
+          data features and multi-language support. NAHPU features real-time
+          statistics to keep track of specimen records to aid in making
+          decisions in collecting efforts and avoiding over-sampling. The app
+          is stable. Field teams have used NAHPU for fieldwork in
+          Brazil, Colombia, Indonesia, Mexico, and the United States. It
+          supports data collection for ornithology and mammalogy, with plans
+          to extend support to other taxa.
         </p>
       </SoftwareCard>
     </SoftwareLayout>
     <div class="mt-4">
       <SoftwareLayout>
         <SoftwareCard
-          title="NAHPU"
-          logo={nahpuLogo}
-          subtitle="A cross-platform field catalog for natural history collections"
-          platform={["Mobile app", "Desktop app"]}
-          stack={["Dart", "Flutter", "Rust"]}
-          repo="https://github.com/hhandika/nahpu"
-          docs="https://www.nahpu.app/"
-          install="https://nahpu.app/get-started/"
-          metricRepos={["nahpu/nahpu", "nahpu/nahpu_api"]}
+          title="SEGUL"
+          logo={seguiLogo}
+          subtitle="A cross-platform phylogenomic tool"
+          platform={[
+            "Desktop GUI",
+            "Mobile app",
+            "Command-line app",
+            "Python package",
+            "Rust crate",
+          ]}
+          stack={["Rust", "Dart", "Flutter", "Python"]}
+          repo="https://github.com/hhandika/segul"
+          docs="https://www.segul.app/"
+          install="https://www.segul.app/docs/installation/intro"
+          metricRepos={["hhandika/segul", "hhandika/segui", "hhandika/pysegul"]}
           screenshots={[
-            { src: nahpuHome, alt: "NAHPU home screen on a phone" },
-            { src: nahpuSpecimen, alt: "NAHPU specimen record on iPad in dark mode with identification, measurements, and specimen parts" },
-            { src: nahpuTemplate, alt: "NAHPU catalog template design on macOS" },
-            { src: nahpuDocExport, alt: "NAHPU document export on macOS with a print preview of specimen labels and QR codes" },
-            { src: nahpuCoordinates, alt: "Recording collecting-site coordinates in NAHPU" },
-            { src: nahpuMedia, alt: "NAHPU media gallery for specimen photographs" },
-            { src: nahpuStats, alt: "NAHPU record statistics on iPad in dark mode with charts of specimens by site, date, collecting method, and sex" },
-            { src: nahpuSpecimenPart, alt: "Specimen part records in NAHPU" },
-            { src: nahpuGraph, alt: "NAHPU record graph on a phone linking 585 species records in the Patah 2023 project to their collecting sites" },
+            { src: seguiDesktop, alt: "SEGUI on desktop set up to summarize genomic reads, with the tool list and file panel" },
+            { src: seguiDesktopAlignReport, alt: "SEGUI alignment summary report on desktop showing a histogram of locus length across 4,040 loci" },
+            { src: segulCliSummary, alt: "segul view summary in a terminal showing a histogram of sites per locus across the same 4,040 loci" },
+            { src: segulCliReadSummary, alt: "segul view summary in a terminal showing a complete read summary of six Bunomys read files: 10,816,688 reads, 91.4% Q30 bases, and a histogram of reads by mean quality score" },
+            { src: segulCliAlignment, alt: "segul view align in a terminal showing an Esselstyn 2021 UCE locus, 49 taxa by 813 sites, with colored bases" },
+            { src: seguiPhoneHome, alt: "SEGUI home screen on iPhone listing the tools" },
+            { src: seguiPhoneGenomics, alt: "SEGUI read summary tool on iPhone" },
+            { src: seguiPhoneViewer, alt: "SEGUI alignment viewer on Android showing a 5.4 million-site concatenated alignment" },
           ]}
         >
           <p class={cardDescriptonClasses}>
-            The NAHPU project is a collaborative effort to develop a digital
-            field catalog for natural history collection. We designed it to
-            streamline data collection from fieldwork to the museum database. It
-            minimizes information loss and lack of integration between
-            specimens, collecting efforts, and derivative data (e.g.,
-            photographs and sound recording). We aim to foster international
-            collaboration and improved reproducibility through rich, consistent
-            data features and multi-language support. NAHPU features real-time
-            statistics to keep track of specimen records to aid in making
-            decisions in collecting efforts and avoiding over-sampling. The app
-            is stable. Field teams have used NAHPU for fieldwork in
-            Brazil, Colombia, Indonesia, Mexico, and the United States. It
-            supports data collection for ornithology and mammalogy, with plans
-            to extend support to other taxa.
+            We develop SEGUL (SEquence and Genomic UtiLities) to address the need
+            for a high-performance and accessible phylogenomic tool. It features a
+            growing list of high-performance, memory-efficient solutions for
+            genomic data exploration, cleaning, filtering, and conversion tasks.
+            We designed SEGUL to handle large-scale phylogenomic datasets
+            involving thousands of loci and hundreds of samples. Additionally, it
+            is capable of handling small Sanger sequences effectively. It scales
+            from smartphones, tablets, and personal computers to high-performance
+            computing clusters. It is available as a command-line app, mobile and
+            desktop GUI, and packages for Rust and Python. Using the SEGUL library
+            in other languages is also possible using the Rust interface, such as
+            in R using <LinkCard
+              text="extendr"
+              url="https://extendr.github.io/"
+            />. It is a practical solution to typical phylogenomic data analyses
+            and a proof of concept for scalable, cross-platform genomic software.
+            SEGUL received the Society of Systematic Biologists' 2024 Ernst Mayr
+            Award.
           </p>
         </SoftwareCard>
       </SoftwareLayout>
@@ -217,91 +217,91 @@ const cardDescriptonClasses = cntl`
           </p>
         </SoftwareCard>
       </SoftwareLayout>
-      <div class="mt-4">
-        <SoftwareLayout>
-          <SoftwareCard
-            title="MDD app"
-            logo={mddLogo}
-            logoShape="circle"
-            subtitle="Mobile, desktop, and web apps for the ASM's Mammal Diversity Database"
-            platform={["Mobile app", "Desktop app", "Responsive website"]}
-            stack={["Dart", "Flutter", "Rust", "TypeScript", "Astro"]}
-            repo="https://github.com/mammaldiversity/mdd_app"
-            docs="https://github.com/mammaldiversity/mdd_app"
-            install="https://github.com/mammaldiversity/mdd_app/releases/latest"
-            metricRepos={[
-              "mammaldiversity/mdd_app",
-              "mammaldiversity/mammaldiversity-org",
-              "mammaldiversity/mdd_api",
-            ]}
-            screenshots={[
-              { src: mddAppTree, alt: "MDD app taxonomy tree" },
-              { src: mddHome, alt: "MDD website home page" },
-              { src: mddAppTaxon, alt: "Species information in the MDD app" },
-              { src: mddAppMap, alt: "Occurrence map in the MDD app" },
-              { src: mddTaxon, alt: "Taxon page on the MDD website" },
-              { src: mddAppStats, alt: "Database statistics in the MDD app" },
-            ]}
-          >
-            <p class={cardDescriptonClasses}>
-              The American Society of Mammalogists' Mammal Diversity Database
-              (MDD) app is a mobile and desktop application I developed as part
-              of <LinkCard
-                text="the MDD curation team"
-                url="https://www.mammaldiversity.org/about.html"
-              />, together with the responsive <LinkCard
-                text="MDD website"
-                url="https://www.mammaldiversity.org"
-              /> that works on phones, tablets, and desktops. The app is stable.
-              It allows offline access, advanced search, and user-selected
-              export functions for the database. We aim to simplify access to
-              MDD data when access to the internet is limited.
-            </p>
-          </SoftwareCard>
-        </SoftwareLayout>
-      </div>
-      <div class="mt-4">
-        <SoftwareLayout>
-          <SoftwareCard
-            title="BioCosmos"
-            logo={lepiverseLogo}
-            subtitle="AI-powered search and trait exploration for natural history collections"
-            platform={["Web app", "API server"]}
-            stack={["Python", "TypeScript", "Next.js"]}
-            repo="https://github.com/BioVisionLab/BioCosmos"
-            docs="/projects#biocosmos-architecture"
-            install="https://lepiverse.com"
-            metricRepos={["BioVisionLab/BioCosmos"]}
-            screenshots={[
-              { src: lepiverseHome, alt: "LepiVerse home page, built on BioCosmos" },
-              { src: lepiverseSearch, alt: "LepiVerse results for the plain-language question owl-like butterfly from brazil, led by Caligo owl butterflies matched by color and location" },
-              { src: lepiverseSpecies, alt: "LepiVerse species page for Morpho aega with specimen images and classification" },
-              { src: lepiverseSimilar, alt: "Visually similar species to Morpho aega ranked by image embedding similarity" },
-              { src: lepiverseNymphalidae, alt: "LepiVerse Nymphalidae family page with genus, species, and image counts and their Catalogue of Life coverage" },
-              { src: lepiverseMorphospace, alt: "Coloration morphospace of Lycaenidae, with dorsal and ventral points for each species on the first two principal components" },
-              { src: lepiverseGenetics, alt: "Genetics section for Danaus plexippus summarizing the reference genome, assembly, and gene annotation" },
-              { src: lepiverseTaxonomy, alt: "Taxonomy section for Danaus plexippus with nomenclature, classification, and name usage" },
-              { src: lepiverseLiterature, alt: "Literature tab for Lycaenidae summarizing 488 publications by type, with publications per 5 years from 1862 to 2026" },
-            ]}
-          >
-            <p class={cardDescriptonClasses}>
-              BioCosmos is the platform behind <LinkCard
-                text="LepiVerse"
-                url="https://lepiverse.com"
-              />. It lets anyone search more than 600,000 butterfly specimen
-              images by name, image, or a plain-language question. An
-              open-weight language model plans each search as typed tool calls,
-              vision models encode it, and two embedded databases, <LinkCard
-                text="DuckDB"
-                url="https://duckdb.org"
-              /> and <LinkCard text="LanceDB" url="https://lancedb.com" />,
-              execute it in a single lightweight server. The language model
-              never touches the data, keeping token usage low and the data
-              private.
-            </p>
-          </SoftwareCard>
-        </SoftwareLayout>
-      </div>
+    </div>
+    <div class="mt-4">
+      <SoftwareLayout>
+        <SoftwareCard
+          title="BioCosmos"
+          logo={lepiverseLogo}
+          subtitle="AI-powered search and trait exploration for natural history collections"
+          platform={["Web app", "API server"]}
+          stack={["Python", "TypeScript", "Next.js"]}
+          repo="https://github.com/BioVisionLab/BioCosmos"
+          docs="/projects#biocosmos-architecture"
+          install="https://lepiverse.com"
+          metricRepos={["BioVisionLab/BioCosmos"]}
+          screenshots={[
+            { src: lepiverseHome, alt: "LepiVerse home page, built on BioCosmos" },
+            { src: lepiverseSearch, alt: "LepiVerse results for the plain-language question owl-like butterfly from brazil, led by Caligo owl butterflies matched by color and location" },
+            { src: lepiverseSpecies, alt: "LepiVerse species page for Morpho aega with specimen images and classification" },
+            { src: lepiverseSimilar, alt: "Visually similar species to Morpho aega ranked by image embedding similarity" },
+            { src: lepiverseNymphalidae, alt: "LepiVerse Nymphalidae family page with genus, species, and image counts and their Catalogue of Life coverage" },
+            { src: lepiverseMorphospace, alt: "Coloration morphospace of Lycaenidae, with dorsal and ventral points for each species on the first two principal components" },
+            { src: lepiverseGenetics, alt: "Genetics section for Danaus plexippus summarizing the reference genome, assembly, and gene annotation" },
+            { src: lepiverseTaxonomy, alt: "Taxonomy section for Danaus plexippus with nomenclature, classification, and name usage" },
+            { src: lepiverseLiterature, alt: "Literature tab for Lycaenidae summarizing 488 publications by type, with publications per 5 years from 1862 to 2026" },
+          ]}
+        >
+          <p class={cardDescriptonClasses}>
+            BioCosmos is the platform behind <LinkCard
+              text="LepiVerse"
+              url="https://lepiverse.com"
+            />. It lets anyone search more than 600,000 butterfly specimen
+            images by name, image, or a plain-language question. An
+            open-weight language model plans each search as typed tool calls,
+            vision models encode it, and two embedded databases, <LinkCard
+              text="DuckDB"
+              url="https://duckdb.org"
+            /> and <LinkCard text="LanceDB" url="https://lancedb.com" />,
+            execute it in a single lightweight server. The language model
+            never touches the data, keeping token usage low and the data
+            private.
+          </p>
+        </SoftwareCard>
+      </SoftwareLayout>
+    </div>
+    <div class="mt-4">
+      <SoftwareLayout>
+        <SoftwareCard
+          title="MDD app"
+          logo={mddLogo}
+          logoShape="circle"
+          subtitle="Mobile, desktop, and web apps for the ASM's Mammal Diversity Database"
+          platform={["Mobile app", "Desktop app", "Responsive website"]}
+          stack={["Dart", "Flutter", "Rust", "TypeScript", "Astro"]}
+          repo="https://github.com/mammaldiversity/mdd_app"
+          docs="https://github.com/mammaldiversity/mdd_app"
+          install="https://github.com/mammaldiversity/mdd_app/releases/latest"
+          metricRepos={[
+            "mammaldiversity/mdd_app",
+            "mammaldiversity/mammaldiversity-org",
+            "mammaldiversity/mdd_api",
+          ]}
+          screenshots={[
+            { src: mddAppTree, alt: "MDD app taxonomy tree" },
+            { src: mddHome, alt: "MDD website home page" },
+            { src: mddAppTaxon, alt: "Species information in the MDD app" },
+            { src: mddAppMap, alt: "Occurrence map in the MDD app" },
+            { src: mddTaxon, alt: "Taxon page on the MDD website" },
+            { src: mddAppStats, alt: "Database statistics in the MDD app" },
+          ]}
+        >
+          <p class={cardDescriptonClasses}>
+            The American Society of Mammalogists' Mammal Diversity Database
+            (MDD) app is a mobile and desktop application I developed as part
+            of <LinkCard
+              text="the MDD curation team"
+              url="https://www.mammaldiversity.org/about.html"
+            />, together with the responsive <LinkCard
+              text="MDD website"
+              url="https://www.mammaldiversity.org"
+            /> that works on phones, tablets, and desktops. The app is stable.
+            It allows offline access, advanced search, and user-selected
+            export functions for the database. We aim to simplify access to
+            MDD data when access to the internet is limited.
+          </p>
+        </SoftwareCard>
+      </SoftwareLayout>
     </div>
   </MainPage></Layout
 >

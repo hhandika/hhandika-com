@@ -247,17 +247,17 @@ const questions = [
     topic: "Cross-platform software design approaches: NAHPU as an example",
   },
   {
+    id: "software-segul",
+    question:
+      "How can anyone rigorously explore and reshape phylogenomic data with ease?",
+    topic: "SEGUL: fast phylogenomic data exploration across platforms",
+  },
+  {
     id: "biocosmos-architecture",
     question:
       "How can a lightweight system make 600,000 specimen images explorable?",
     topic:
       "BioCosmos: a lightweight web architecture for AI-enabled search and trait exploration",
-  },
-  {
-    id: "software-segul",
-    question:
-      "How can anyone rigorously explore and reshape phylogenomic data with ease?",
-    topic: "SEGUL: fast phylogenomic data exploration across platforms",
   },
   {
     id: "software-mdd",
@@ -287,14 +287,15 @@ const questions = [
     </p>
     <p class="mt-2">
       I develop free, open-source software spanning field data collection
-      (<Link text="NAHPU" url="https://nahpu.app" />), phylogenomics
-      (<Link text="ULLAR" url="https://github.com/hhandika/ullar" />), genomic
-      data processing (<Link text="SEGUL" url="https://segul.app" />), taxonomy
+      (<Link text="NAHPU" url="https://nahpu.app" />), genomic data
+      processing (<Link text="SEGUL" url="https://segul.app" />),
+      phylogenomics (<Link text="ULLAR" url="https://github.com/hhandika/ullar" />),
+      AI-enabled specimen exploration and trait analyses
+      (<Link text="BioCosmos" url="https://lepiverse.com" />), and taxonomy
       (<Link
         text="Mammal Diversity Database"
         url="https://github.com/mammaldiversity/mdd_app"
-      />), and AI-enabled specimen exploration and trait analyses
-      (<Link text="BioCosmos" url="https://lepiverse.com" />).
+      />).
       Across my public repositories, I have added{" "}
       <LiveStat path="code_changes.totals.additions" format="compact" /> lines
       of code and removed{" "}
@@ -369,89 +370,6 @@ const questions = [
       Publications:
     </p>
     <ProjectPubs ids={["nahpu"]} />
-  </Content>
-
-  <QuestionHead questions={questions} id="biocosmos-architecture" />
-  <Content>
-    <p>
-      <Link text="BioCosmos" url="https://github.com/BioVisionLab/BioCosmos" />,
-      the platform behind <Link text="LepiVerse" url="https://lepiverse.com" />,
-      features comprehensive search across more than 600,000 butterfly specimen
-      images by name, image, or plain-language questions (<Link
-        text="Handika et al., submitted"
-        url="https://doi.org/10.32942/X2C11R"
-      />). Its design problem is that it must answer open-ended questions over
-      hundreds of thousands of images and their embeddings on a single, modest
-      server. I built it as a single process that holds
-      everything needed for the search. An open-weight language model plans the
-      search, and the <Link text="CLIP" url="https://github.com/openai/CLIP" /> and{" "}
-      <Link text="UNICOM" url="https://github.com/deepglint/unicom" /> vision
-      models encode it. Two embedded databases store the data:{" "}
-      <Link text="DuckDB" url="https://duckdb.org" /> for specimen records and{" "}
-      <Link text="LanceDB" url="https://lancedb.com" /> for image embeddings.
-      Neither needs a dedicated database server.
-    </p>
-    <p class="mt-2">
-      The language model never touches the data. It reads the question once and
-      chooses which search tools to run. This design keeps the data private. Filters first narrow the candidate species, and image
-      similarity then ranks only those that pass the filters. Explore the
-      architecture in the interactive diagram below.
-    </p>
-    <p class="mt-2">
-      Data preparation runs in separate, reusable command-line packages. They
-      match taxonomic names against the{" "}
-      <Link text="Catalogue of Life" url="https://www.catalogueoflife.org" />,
-      validate coordinates against <Link text="GADM" url="https://gadm.org" />,
-      and precompute the similarity tables. Each run records its outputs for
-      reproducibility. The same packages benchmark candidate language models,
-      and the best open-weight model is used in production (see{" "}
-      <a
-        href="#llm-benchmark"
-        class="text-mist-700 underline hover:text-mist-900 dark:text-mist-200 dark:hover:text-mist-100"
-      >the AI section</a>). Together, the single server, embedded databases, and minimal
-      language-model use keep BioCosmos inexpensive to run and simple to
-      maintain long after initial funding ends.
-    </p>
-  </Content>
-  <figure class={`not-prose my-6 ${shotFrameClasses}`}>
-    <Image
-      src={lepiverseSearch}
-      alt="LepiVerse results for the plain-language question owl-like butterfly from brazil, led by Caligo owl butterflies matched by color and location"
-      width={1200}
-      densities={[1, 2]}
-      loading="lazy"
-      class="rounded-[1.1rem]"
-    />
-    <figcaption class="flex flex-wrap items-baseline justify-between gap-x-2 px-1.5 pt-1.5 text-xs">
-      <span class="font-semibold text-forest-900 dark:text-forest-100">
-        Asking a plain-language question
-      </span>
-      <span class="font-mono text-[0.7rem] text-forest-600 dark:text-forest-400">
-        lepiverse.com
-      </span>
-    </figcaption>
-  </figure>
-  <BioCosmosArchitecture />
-  <ul class="grid gap-3 sm:grid-cols-3">
-    {biocosmosPrinciples.map((p, i) => (
-      <li class="rounded-2xl border border-forest-900/10 bg-forest-50/60 p-4 dark:border-forest-100/10 dark:bg-forest-900/30">
-        <span class="font-mono text-xs text-moss-700 dark:text-moss-300">
-          0{i + 1}
-        </span>
-        <h3 class="mt-1 font-semibold text-forest-900 dark:text-forest-50">
-          {p.title}
-        </h3>
-        <p class="mt-1 text-sm text-forest-800 dark:text-forest-200">
-          {p.text}
-        </p>
-      </li>
-    ))}
-  </ul>
-  <Content>
-    <p class="mt-6 mb-1 font-semibold text-moss-800 dark:text-moss-200">
-      Publications:
-    </p>
-    <ProjectPubs ids={["biocosmos"]} />
   </Content>
 
   <QuestionHead questions={questions} id="software-segul" />
@@ -630,6 +548,89 @@ const questions = [
     </p>
     <ProjectPubs ids={["segul"]} />
     <ProjectPubs ids={["ullar"]} />
+  </Content>
+
+  <QuestionHead questions={questions} id="biocosmos-architecture" />
+  <Content>
+    <p>
+      <Link text="BioCosmos" url="https://github.com/BioVisionLab/BioCosmos" />,
+      the platform behind <Link text="LepiVerse" url="https://lepiverse.com" />,
+      features comprehensive search across more than 600,000 butterfly specimen
+      images by name, image, or plain-language questions (<Link
+        text="Handika et al., submitted"
+        url="https://doi.org/10.32942/X2C11R"
+      />). Its design problem is that it must answer open-ended questions over
+      hundreds of thousands of images and their embeddings on a single, modest
+      server. I built it as a single process that holds
+      everything needed for the search. An open-weight language model plans the
+      search, and the <Link text="CLIP" url="https://github.com/openai/CLIP" /> and{" "}
+      <Link text="UNICOM" url="https://github.com/deepglint/unicom" /> vision
+      models encode it. Two embedded databases store the data:{" "}
+      <Link text="DuckDB" url="https://duckdb.org" /> for specimen records and{" "}
+      <Link text="LanceDB" url="https://lancedb.com" /> for image embeddings.
+      Neither needs a dedicated database server.
+    </p>
+    <p class="mt-2">
+      The language model never touches the data. It reads the question once and
+      chooses which search tools to run. This design keeps the data private. Filters first narrow the candidate species, and image
+      similarity then ranks only those that pass the filters. Explore the
+      architecture in the interactive diagram below.
+    </p>
+    <p class="mt-2">
+      Data preparation runs in separate, reusable command-line packages. They
+      match taxonomic names against the{" "}
+      <Link text="Catalogue of Life" url="https://www.catalogueoflife.org" />,
+      validate coordinates against <Link text="GADM" url="https://gadm.org" />,
+      and precompute the similarity tables. Each run records its outputs for
+      reproducibility. The same packages benchmark candidate language models,
+      and the best open-weight model is used in production (see{" "}
+      <a
+        href="#llm-benchmark"
+        class="text-mist-700 underline hover:text-mist-900 dark:text-mist-200 dark:hover:text-mist-100"
+      >the AI section</a>). Together, the single server, embedded databases, and minimal
+      language-model use keep BioCosmos inexpensive to run and simple to
+      maintain long after initial funding ends.
+    </p>
+  </Content>
+  <figure class={`not-prose my-6 ${shotFrameClasses}`}>
+    <Image
+      src={lepiverseSearch}
+      alt="LepiVerse results for the plain-language question owl-like butterfly from brazil, led by Caligo owl butterflies matched by color and location"
+      width={1200}
+      densities={[1, 2]}
+      loading="lazy"
+      class="rounded-[1.1rem]"
+    />
+    <figcaption class="flex flex-wrap items-baseline justify-between gap-x-2 px-1.5 pt-1.5 text-xs">
+      <span class="font-semibold text-forest-900 dark:text-forest-100">
+        Asking a plain-language question
+      </span>
+      <span class="font-mono text-[0.7rem] text-forest-600 dark:text-forest-400">
+        lepiverse.com
+      </span>
+    </figcaption>
+  </figure>
+  <BioCosmosArchitecture />
+  <ul class="grid gap-3 sm:grid-cols-3">
+    {biocosmosPrinciples.map((p, i) => (
+      <li class="rounded-2xl border border-forest-900/10 bg-forest-50/60 p-4 dark:border-forest-100/10 dark:bg-forest-900/30">
+        <span class="font-mono text-xs text-moss-700 dark:text-moss-300">
+          0{i + 1}
+        </span>
+        <h3 class="mt-1 font-semibold text-forest-900 dark:text-forest-50">
+          {p.title}
+        </h3>
+        <p class="mt-1 text-sm text-forest-800 dark:text-forest-200">
+          {p.text}
+        </p>
+      </li>
+    ))}
+  </ul>
+  <Content>
+    <p class="mt-6 mb-1 font-semibold text-moss-800 dark:text-moss-200">
+      Publications:
+    </p>
+    <ProjectPubs ids={["biocosmos"]} />
   </Content>
 
   <QuestionHead questions={questions} id="software-mdd" />
