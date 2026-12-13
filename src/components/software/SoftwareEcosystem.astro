@@ -1,6 +1,6 @@
 ---
 // How the tools fit together: a workflow from the field to analysis and
-// traits, with the MDD app as a taxonomic reference used at every stage. Each tool shows
+// traits, with the MDD app and website as a taxonomic reference used at every stage. Each tool shows
 // its logo, its role, and a link to its publication, built from
 // src/content/publications/.
 import { Image } from "astro:assets";
@@ -74,7 +74,7 @@ const stages: { label: string; tools: Tool[] }[] = [
 
 // Used at every stage, so it sits under the workflow.
 const reference: Tool = {
-  name: "MDD app",
+  name: "MDD app and website",
   logo: mddLogo,
   round: true,
   role: "Provides the current taxonomy of the world's mammals",
@@ -103,7 +103,7 @@ const resolved = await Promise.all(
 const toolNames = resolved.flatMap((s) => s.tools.map((t) => t.name));
 const summary = `My current tools form one workflow: ${resolved
   .map((s) => `${s.label.toLowerCase()} (${s.tools.map((t) => t.name).join(" and ")})`)
-  .join(", then ")}. The ${ref.name} is a taxonomic reference at every stage, and BioCosmos on LepiVerse also has taxonomy pages for butterflies.`;
+  .join(", then ")}. The ${ref.name} are a taxonomic reference at every stage, and BioCosmos on LepiVerse also has taxonomy pages for butterflies.`;
 // One grid column per tool, so every card is the same width and height; a
 // stage with two tools spans two columns. Full class names for Tailwind.
 const stageSpan: Record<number, string> = { 1: "", 2: "md:col-span-2" };
