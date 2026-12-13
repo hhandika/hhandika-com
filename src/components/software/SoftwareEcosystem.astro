@@ -1,6 +1,6 @@
 ---
 // How the tools fit together: a workflow from the field to analysis and
-// traits, with the MDD app as a reference used at every stage. Each tool shows
+// traits, with the MDD app as a taxonomic reference used at every stage. Each tool shows
 // its logo, its role, and a link to its publication, built from
 // src/content/publications/.
 import { Image } from "astro:assets";
@@ -103,7 +103,7 @@ const resolved = await Promise.all(
 const toolNames = resolved.flatMap((s) => s.tools.map((t) => t.name));
 const summary = `My current tools form one workflow: ${resolved
   .map((s) => `${s.label.toLowerCase()} (${s.tools.map((t) => t.name).join(" and ")})`)
-  .join(", then ")}. The ${ref.name} is a reference at every stage.`;
+  .join(", then ")}. The ${ref.name} is a taxonomic reference at every stage, and BioCosmos on LepiVerse also has taxonomy pages for butterflies.`;
 // One grid column per tool, so every card is the same width and height; a
 // stage with two tools spans two columns. Full class names for Tailwind.
 const stageSpan: Record<number, string> = { 1: "", 2: "md:col-span-2" };
@@ -165,7 +165,7 @@ const toolCols: Record<number, string> = { 1: "", 2: "md:grid-cols-2" };
   </ol>
   <div class="mt-4">
     <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-mist-600 dark:text-mist-300">
-      Reference
+      Taxonomic reference
     </p>
     <div class="flex flex-col gap-3 rounded-2xl border border-mist-300/70 bg-mist-100/80 p-4 shadow-sm dark:border-mist-700/60 dark:bg-mist-900/40 sm:flex-row sm:items-center sm:gap-5">
       <a
@@ -193,5 +193,11 @@ const toolCols: Record<number, string> = { 1: "", 2: "md:grid-cols-2" };
         {ref.cite}
       </a>
     </div>
+    <p class="mt-2 text-sm text-forest-700 dark:text-forest-200">
+      BioCosmos on <a
+        href="https://lepiverse.com"
+        class="font-medium text-moss-700 underline decoration-moss-400/50 underline-offset-2 hover:decoration-moss-600 dark:text-moss-300 dark:decoration-moss-300/40"
+      >LepiVerse</a> also has taxonomy pages for butterflies.
+    </p>
   </div>
 </figure>
