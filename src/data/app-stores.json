@@ -8,7 +8,6 @@
   "apps": [
     {
       "name": "NAHPU",
-      "tagline": "Field catalog for natural history specimens",
       "site": "https://nahpu.app",
       "links": {
         "apple": "https://apps.apple.com/us/app/nahpu/id1661448584",
@@ -18,8 +17,7 @@
       }
     },
     {
-      "name": "SEGUI",
-      "tagline": "Phylogenomic data tools in a desktop and mobile app",
+      "name": "SEGUL GUI",
       "site": "https://www.segul.app",
       "links": {
         "apple": "https://apps.apple.com/us/app/segui/id6447999874",
@@ -29,12 +27,13 @@
       }
     },
     {
-      "name": "Mammal Diversity",
-      "tagline": "The Mammal Diversity Database, offline",
+      "name": "MDD app",
       "site": "https://www.mammaldiversity.org",
       "links": {
         "apple": "https://apps.apple.com/us/app/mammal-diversity/id6504446627",
-        "google": "https://play.google.com/store/apps/details?id=com.hhandika.mdd"
+        "google": "https://play.google.com/store/apps/details?id=com.hhandika.mdd",
+        "microsoft": "https://apps.microsoft.com/detail/9p2nmslctglg",
+        "snap": "https://snapcraft.io/mammal-diversity"
       }
     }
   ]
