@@ -245,15 +245,16 @@ const cardDescriptonClasses = cntl`
           ]}
         >
           <p class={cardDescriptonClasses}>
-            ULLAR is currently in the beta development stage. It aims to create
-            a lightweight and scalable pipeline for phylogenomic studies. It
-            requires minimal learning and omits manual config generation and
-            shell scripting. The pipeline uses Rust, which has no runtime
-            dependencies, is memory-safe, and efficiently uses computing
-            resources. In addition to Linux and macOS, typically supported
-            operating systems for bioinformatics, ULLAR will also run natively
-            on Windows for part of the pipeline, allowing more efficient access
-            to hardware than using the Windows Subsystem for Linux.
+            ULLAR is currently in the beta. It aims to create a lightweight and
+            scalable pipeline for phylogenomic studies. It requires minimal
+            learning and omits manual config generation and shell scripting.
+            ULLAR is planned to fully integrate with SEGUL. The pipeline uses
+            Rust, which has no runtime dependencies, is memory-safe, and
+            efficiently uses computing resources. In addition to Linux and
+            macOS, typically supported operating systems for bioinformatics,
+            ULLAR will also run natively on Windows for part of the pipeline,
+            allowing more efficient access to hardware than using the Windows
+            Subsystem for Linux.
           </p>
         </SoftwareCard>
       </SoftwareLayout>
@@ -311,15 +312,16 @@ const cardDescriptonClasses = cntl`
         >
           <p class={cardDescriptonClasses}>
             BioCosmos is the platform behind{" "}
-            <LinkCard text="LepiVerse" url="https://lepiverse.com" />. It lets
-            anyone search more than 600,000 butterfly specimen images by name,
-            image, or a plain-language question. An open-weight language model
-            plans each search as typed tool calls, vision models encode it, and
-            two embedded databases,{" "}
+            <LinkCard text="LepiVerse" url="https://lepiverse.com" />. We
+            combined an open-weight language model with a suite of vision and
+            vision-language models to support natural language queries, image
+            search, and data exploration of more than 600,000 butterfly specimen
+            images. The two embedded databases,{" "}
             <LinkCard text="DuckDB" url="https://duckdb.org" /> and{" "}
-            <LinkCard text="LanceDB" url="https://lancedb.com" />, execute it in
-            a single lightweight server. The language model never touches the
-            data, keeping token usage low and the data private.
+            <LinkCard text="LanceDB" url="https://lancedb.com" />, manage data
+            retrieval and storage in a single lightweight server. The language
+            model never touches the data, keeping token usage low and the data
+            private.
           </p>
         </SoftwareCard>
       </SoftwareLayout>
@@ -367,10 +369,10 @@ const cardDescriptonClasses = cntl`
               text="ASM Mammal Images Library"
               url="https://mammalsociety.org/image-library"
             />{" "}
-            into the MDD across all supported platforms. The app is stable. It
-            allows offline access, advanced search, and user-selected export
-            functions for the database. We aim to simplify access to MDD data
-            when access to the internet is limited.
+            into the MDD across all supported platforms. It allows offline
+            access, advanced search, and user-selected export functions for the
+            database. We aim to simplify access to MDD data when access to the
+            internet is limited.
           </p>
         </SoftwareCard>
       </SoftwareLayout>
