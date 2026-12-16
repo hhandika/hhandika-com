@@ -3,8 +3,6 @@ import Image from "astro/components/Image.astro";
 import Content from "../Content.astro";
 import SectionHead from "../SectionHead.astro";
 import Link from "../Link.astro";
-import ProjectPubs from "../../layouts/ProjectPubs.astro";
-import herbarium from "../../assets/img/herbarium.jpg";
 import softwareInterns from "../../assets/img/leadership/software-interns.jpg";
 import softwareDashboard from "../../assets/img/leadership/software-dashboard.jpg";
 import labMentoring from "../../assets/img/leadership/lab-mentoring.jpg";
@@ -39,7 +37,7 @@ const pillars = [
 ---
 
 <div>
-  <SectionHead text="Biodiversity Inventories: Building Natural History Collections" />
+  <SectionHead text="Building Natural History Collections" />
   <Content>
     <p>
       Continuously growing collections keep natural history museums relevant:
@@ -47,21 +45,17 @@ const pillars = [
       and phenomic studies, and many regions remain poorly documented. Over 13
       years, my work has both drawn on existing museum collections and built new
       ones, expanding sampling to under-surveyed islands and mountains.
-      Collections, on the other hand, also need people to grow them and to use
-      their data. I train students in{" "}
+      Collections also need people to grow them and to use their data. I train
+      students in{" "}
       <a
         href="#field-training"
         class="text-mist-700 underline hover:text-mist-900 dark:text-mist-200 dark:hover:text-mist-100"
-      >
-        field mammalogy
-      </a>{" "}
+      >field mammalogy</a>{" "}
       to collect and prepare new specimens, and in{" "}
       <a
         href="#software-training"
         class="text-mist-700 underline hover:text-mist-900 dark:text-mist-200 dark:hover:text-mist-100"
-      >
-        software development
-      </a>{" "}
+      >software development</a>{" "}
       to build tools for analyzing collection data.
     </p>
   </Content>
@@ -99,9 +93,7 @@ const pillars = [
         target="_blank"
         rel="noopener"
         class="text-mist-700 underline hover:text-mist-900 dark:text-mist-200 dark:hover:text-mist-100"
-      >
-        Fieldwork page
-      </a>
+      >Fieldwork page</a>
       .
     </figcaption>
   </figure>
@@ -163,23 +155,4 @@ const pillars = [
       class="aspect-[4/3] w-full rounded-xl object-cover"
     />
   </div>
-
-  <Image
-    src={herbarium}
-    alt="Herbarium Universitas Andalas"
-    width={220}
-    class="rounded-xl float-right ml-4 mt-8"
-  />
-  <SectionHead text="Herbarium digitization and data mobilization" />
-  <Content>
-    <p>
-      This project is led by Dr. Nurainas at the Herbarium Universitas Andalas
-      (ANDA) funded through the collection and data mobilization grant provided
-      by the Global Biodiversity Information Facility (GBIF). We digitized
-      >65,000 sheets of the herbarium specimens at ANDA and make the data
-      accessible through the GBIF portal.
-    </p>
-    <div class="mt-4 mb-2 text-semibold">Published datasets:</div>
-    <ProjectPubs ids={["nurainas2024a", "nurainas2024b", "nurainas2024c"]} />
-  </Content>
 </div>

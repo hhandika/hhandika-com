@@ -79,7 +79,7 @@ const outreach = [
   {
     title: "Earth Day Celebration",
     organizer: "KCA-LH Rafflesia FMIPA Unand Conservation Club, Indonesia",
-    date: "2009–2020",
+    date: "2009–2012",
   },
 ];
 
@@ -198,12 +198,18 @@ const memberships = [
     roles: [
       "Biodiversity committee (2024–present)",
       "Mammal Diversity Database curation team (2024–present)",
+      "Lead for integrating each ASM Mammal Images Library release into the Mammal Diversity Database, keeping the images up to date and accessible to a broad audience",
     ],
   },
   {
     organization: "The Society of Systematic Biologists",
     period: "2020–present",
     roles: ["Ernst Mayr Award judge (2025)"],
+  },
+  {
+    organization: "The Society for Integrative and Comparative Biology",
+    period: "2026–present",
+    roles: [] as string[],
   },
   {
     organization: "KCA-LH Rafflesia Nature Conservation Club, Andalas University",
@@ -374,11 +380,13 @@ const imgClass =
           <p class="font-serif text-moss-800 dark:text-moss-200">
             {m.period}
           </p>
-          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 marker:text-forest-400 dark:text-slate-300">
-            {m.roles.map((role) => (
-              <li>{role}</li>
-            ))}
-          </ul>
+          {m.roles.length > 0 && (
+            <ul class="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 marker:text-forest-400 dark:text-slate-300">
+              {m.roles.map((role) => (
+                <li>{role}</li>
+              ))}
+            </ul>
+          )}
         </section>
       ))
     }

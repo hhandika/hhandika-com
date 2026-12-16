@@ -3,20 +3,42 @@ import Content from "../Content.astro";
 import SectionHead from "../SectionHead.astro";
 import Link from "../Link.astro";
 import PageSubtitle from "../PageSubtitle.astro";
+import Image from "astro/components/Image.astro";
+import ProjectPubs from "../../layouts/ProjectPubs.astro";
+import herbarium from "../../assets/img/herbarium.jpg";
 import Collections from "./Collections.astro";
 
 ---
 
-<PageSubtitle subtitle="Other Projects" />
+<PageSubtitle subtitle="Biodiversity Inventories and Student Training" />
 <Collections />
-<SectionHead text="Genomics and Systematics of Antbirds in the Neotropics" />
+<PageSubtitle subtitle="Other Projects" />
+<Image
+  src={herbarium}
+  alt="Herbarium Universitas Andalas"
+  width={220}
+  class="rounded-xl float-right ml-4 mt-8"
+/>
+<SectionHead text="Herbarium digitization and data mobilization" />
 <Content>
   <p>
-    I mentored to students: Marky Mutchler (the University of Chicago) and
+    This project is led by Dr. Nurainas at the Herbarium Universitas Andalas
+    (ANDA) funded through the collection and data mobilization grant provided
+    by the Global Biodiversity Information Facility (GBIF). We digitized
+    >65,000 sheets of the herbarium specimens at ANDA and make the data
+    accessible through the GBIF portal.
+  </p>
+  <div class="mt-4 mb-2 text-semibold">Published datasets:</div>
+  <ProjectPubs ids={["nurainas2024a", "nurainas2024b", "nurainas2024c"]} />
+</Content>
+<SectionHead text="Genomics and systematics of antbirds in the Neotropics" />
+<Content>
+  <p>
+    I mentored two students: Marky Mutchler (the University of Chicago) and
     Ryan Zucker (Cornell University). Both of them are under the supervision
     of <Link text="Dr. Glaucia Del-Rio" url="https://www.gdel-rio.com/" />,
     the University of Florida. We aim to understand the genomic basis of
-    speciation and systematics of antbirds in the Neotropics. My involement is
+    speciation and systematics of antbirds in the Neotropics. My involvement is
     primarily in the phylogenomic analyses of the studies.
   </p>
 </Content>
