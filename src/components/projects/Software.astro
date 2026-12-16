@@ -286,19 +286,10 @@ const questions = [
       motivate my software development efforts.
     </p>
     <p class="mt-2">
-      I develop free, open-source software spanning field data collection (
-      <Link text="NAHPU" url="https://nahpu.app" />
-      ), genomic data processing (<Link text="SEGUL" url="https://segul.app" />
-      ), phylogenomics (
-      <Link text="ULLAR" url="https://github.com/hhandika/ullar" />
-      ), AI-enabled specimen exploration and trait analyses (
-      <Link text="BioCosmos" url="https://lepiverse.com" />
-      ), and taxonomy (
-      <Link
+      I develop free, open-source software spanning field data collection (<Link text="NAHPU" url="https://nahpu.app" />), genomic data processing (<Link text="SEGUL" url="https://segul.app" />), phylogenomics (<Link text="ULLAR" url="https://github.com/hhandika/ullar" />), AI-enabled specimen exploration and trait analyses (<Link text="BioCosmos" url="https://lepiverse.com" />), and taxonomy (<Link
         text="Mammal Diversity Database"
         url="https://github.com/mammaldiversity/mdd_app"
-      />
-      ). Across my public repositories, I have added{" "}
+      />). Across my public repositories, I have added{" "}
       <LiveStat path="code_changes.totals.additions" format="compact" /> lines
       of code and removed{" "}
       <LiveStat path="code_changes.totals.deletions" format="compact" />. These
@@ -336,12 +327,10 @@ const questions = [
     <p>
       <Link text="NAHPU" url="https://nahpu.app" /> is a field cataloging app
       for collection-based research, from specimens to the parasites collected
-      from them and their screening status (
-      <Link
+      from them and their screening status (<Link
         text="Handika et al., submitted"
         url="https://doi.org/10.32942/X21M6D"
-      />
-      ). It has to work on a phone or a tablet at a remote field camp and on a
+      />). It has to work on a phone or a tablet at a remote field camp and on a
       laptop back at the museum, with or without internet. I build it in clear
       layers, from the interface to the database and fast Rust code. Each layer
       has one job, which keeps the app fast, testable, and easy for new
@@ -349,8 +338,7 @@ const questions = [
       <Link
         text="NAHPU developer docs"
         url="https://nahpu.app/en/contributing/code/architecture/"
-      />
-      .
+      />.
     </p>
   </Content>
   <NahpuArchitecture />
@@ -403,24 +391,20 @@ const questions = [
       <Link
         text="Esselstyn et al. (2021)"
         url="https://doi.org/10.1206/0003-0090.454.1.1"
-      />
-      , the Android app displays a single alignment of {viewerShot.taxa} taxa
+      />, the Android app displays a single alignment of {viewerShot.taxa} taxa
       and {(viewerShot.sites / 1e6).toFixed(1)} million sites, built from
       {viewerShot.loci.toLocaleString("en")} concatenated loci.
     </p>
     <p class="mt-2">
       Every interface runs on the same fast Rust core. I compared it with
-      popular alternatives (
-      <Link text="AMAS" url="https://github.com/marekborowiec/AMAS" />,{" "}
+      popular alternatives (<Link text="AMAS" url="https://github.com/marekborowiec/AMAS" />,{" "}
       <Link text="goalign" url="https://github.com/evolbioinfo/goalign" />, and{" "}
       <Link text="Phyluce" url="https://phyluce.readthedocs.io/en/latest/" />)
       on published datasets, using a desktop computer, an iPad, and an Android
-      device (
-      <Link
+      device (<Link
         text="Handika & Esselstyn 2024"
         url="https://doi.org/10.1111/1755-0998.13964"
-      />
-      ). The GUI is nearly as fast as the command line and outpaces most
+      />). The GUI is nearly as fast as the command line and outpaces most
       command-line alternatives. Mobile devices are slower only because of their
       hardware. Use the interactive plot below to compare the tools, datasets,
       and devices.
@@ -566,12 +550,10 @@ const questions = [
       <Link text="BioCosmos" url="https://github.com/BioVisionLab/BioCosmos" />,
       the platform behind <Link text="LepiVerse" url="https://lepiverse.com" />,
       features comprehensive search across more than 600,000 butterfly specimen
-      images by name, image, or plain-language questions (
-      <Link
+      images by name, image, or plain-language questions (<Link
         text="Handika et al., submitted"
         url="https://doi.org/10.32942/X2C11R"
-      />
-      ). Its design problem is that it must answer open-ended questions over
+      />). Its design problem is that it must answer open-ended questions over
       hundreds of thousands of images and their embeddings on a single, modest
       server. I built it as a single process that holds everything needed for
       the search. An open-weight language model plans the search, and the{" "}
@@ -602,8 +584,7 @@ const questions = [
         class="text-mist-700 underline hover:text-mist-900 dark:text-mist-200 dark:hover:text-mist-100"
       >
         the AI section
-      </a>
-      ). Together, the single server, embedded databases, and minimal
+      </a>). Together, the single server, embedded databases, and minimal
       language-model use keep BioCosmos inexpensive to run and simple to
       maintain long after initial funding ends.
     </p>
