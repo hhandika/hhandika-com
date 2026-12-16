@@ -114,7 +114,12 @@ const highlights = [
     text: "My main system is the <i>Bunomys</i> rats of Sulawesi, where paleo-islands, tectonic plate movements, and mountain formation drove an in situ radiation. Through collaborations, I also support work on island shrews and other rodents.",
     stat: "24+",
     statLabel: "mammal species described or revised with collaborators",
-    note: "Received the 2023 Murie Family Conservation Award (ASM) for conserving mammals and their habitats",
+    award: {
+      before: "I received the 2023",
+      name: "Murie Family Conservation Award",
+      url: "https://www.mammalogy.org/committees/conservation-awards",
+      after: "(ASM) for conserving mammals and their habitats",
+    },
     visual: "islands",
     href: "/projects#speciation",
     span: "lg:col-span-4",
@@ -146,7 +151,12 @@ const highlights = [
     text: "My research shapes the software I build. In turn, the software helps me and others collect more data and understand it better, making research more thorough and opening the door to new questions. I also design these applications and command-line tools to make genomics and biodiversity science efficient, reproducible, and accessible.",
     liveStat: "code_changes.totals.additions",
     statLabel: "lines of code added across public repositories",
-    note: "SEGUL received the 2024 Ernst Mayr Award (SSB)",
+    award: {
+      before: "I received the 2024",
+      name: "Ernst Mayr Award",
+      url: "https://www.systbio.org/ernst-mayr-award.html",
+      after: "(SSB) for work on SEGUL",
+    },
     href: "/software",
     span: "lg:col-span-4",
   },
@@ -339,7 +349,7 @@ const researchQuestions = [
       </div>
       <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
         {highlights.map((h) => (
-          <a href={h.href} class={`${cardClasses} ${h.span}`}>
+          <article class={`${cardClasses} relative ${h.span}`}>
             <div class="h-56 overflow-hidden bg-forest-100 dark:bg-forest-900 sm:h-64">
               {h.image ? (
                 <Image
@@ -381,17 +391,27 @@ const researchQuestions = [
                     {h.statLabel}
                   </span>
                 </p>
-                {h.note && (
+                {h.award && (
                   <p class="mt-1 text-sm text-moss-700 dark:text-moss-300">
-                    {h.note}
+                    {h.award.before}{" "}
+                    <a
+                      href={h.award.url}
+                      class="relative z-10 underline decoration-moss-500/50 underline-offset-2 hover:decoration-moss-500"
+                    >{h.award.name}</a>{" "}
+                    {h.award.after}
                   </p>
                 )}
-                <span class="mt-3 inline-block text-sm font-semibold text-forest-700 group-hover:underline dark:text-forest-300">
+                {/* The stretched link covers the card; the award link sits above it. */}
+                <a
+                  href={h.href}
+                  class="mt-3 inline-block text-sm font-semibold text-forest-700 after:absolute after:inset-0 group-hover:underline dark:text-forest-300"
+                  aria-label={`Explore ${h.eyebrow.toLowerCase()}`}
+                >
                   Explore →
-                </span>
+                </a>
               </div>
             </div>
-          </a>
+          </article>
         ))}
       </div>
     </section>
